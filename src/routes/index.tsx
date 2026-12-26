@@ -2,6 +2,7 @@ import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-lat
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Bio } from '#/components/Bio'
+import { Socials } from '#/components/Socials'
 import { WorkExperience } from '#/components/WorkExperience'
 import { WorldClock } from '#/components/WorldClock'
 import { m } from '#/paraglide/messages'
@@ -33,6 +34,7 @@ function Home() {
         ]}
       />
       <WorkExperience />
+      <Socials />
     </div>
   )
 }

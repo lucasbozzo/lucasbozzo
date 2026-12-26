@@ -19,6 +19,9 @@
   "bio_craft": "Me gusta convertir cosas complicadas en interfaces que no lo parezcan.",
   "bio_places": "Nací en Colombia, crecí en Panamá y me mojé en Londres. Ahora vivo en Valencia, donde se almuerza a las dos, como debe ser.",
   "bio_clocks": "Los relojes de abajo están para no llamar a nadie a las cuatro de la mañana.",
+  "contact_email": "Escríbeme un correo",
+  "contact_find_me": "o búscame en",
+  "contact_and": "y",
   "work_title": "Experiencia laboral",
   "work_present": "Hoy",
   "place_remote": "Remoto",
@@ -45,5 +48,6 @@
   "job_atesis_deployment": "Reduje el tiempo de despliegue de 8 horas a 20 minutos.",
   "job_atesis_screens": "Desarrollé más de 5 pantallas nuevas para un software de gestión de tarjetas de crédito, incluida la lógica de backend con ASP.NET y SQL Server.",
   "job_atesis_ux": "Implementé mejoras de UI/UX en varias páginas del sistema de gestión de tarjetas de crédito (por ejemplo, esquemas de color y formularios).",
-  "job_atesis_consultancy": "Brindé consultoría sobre diseños de arquitectura, buenas prácticas y soluciones tecnológicas para proyectos de clientes."
+  "job_atesis_consultancy": "Brindé consultoría sobre diseños de arquitectura, buenas prácticas y soluciones tecnológicas para proyectos de clientes.",
+  "socials_title": "Redes"
 }

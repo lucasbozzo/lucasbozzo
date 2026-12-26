@@ -19,6 +19,9 @@
   "bio_craft": "I like turning complicated things into interfaces that don't feel complicated.",
   "bio_places": "Born in Colombia, raised in Panama, rained on in London. I now live in Valencia, where lunch starts at two, as it should.",
   "bio_clocks": "The clocks below are there so I don't call anyone at four in the morning.",
+  "contact_email": "Send me an email",
+  "contact_find_me": "or find me on",
+  "contact_and": "and",
   "work_title": "Work experience",
   "work_present": "Now",
   "place_remote": "Remote",
@@ -45,5 +48,6 @@
   "job_atesis_deployment": "Reduced deployment time from 8 hours to 20 minutes.",
   "job_atesis_screens": "Developed 5+ new screens for Credit Card Management software, including backend logic using ASP.NET and SQL Server.",
   "job_atesis_ux": "Implemented UI/UX improvements in multiple Credit Card Management system pages (e.g., colour schemes, forms).",
-  "job_atesis_consultancy": "Provided consultancy on architecture designs, best practices, and technological solutions for client projects."
+  "job_atesis_consultancy": "Provided consultancy on architecture designs, best practices, and technological solutions for client projects.",
+  "socials_title": "Socials"
 }
