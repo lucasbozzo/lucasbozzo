@@ -9,6 +9,8 @@ import {
 } from '@ui-sdk/react/select'
 import { Check, ChevronDown, type LucideIcon } from 'lucide-react'
 
+import { Tooltip, type TooltipHint } from '#/components/ui/Tooltip'
+
 export type SelectOption<Value extends string> = {
   value: Value
   label: string
@@ -30,6 +32,7 @@ type SelectProps<Value extends string> = {
   onChange: (value: Value, details: SelectChangeDetails) => void
   /** Edge of the button that the list lines up with. */
   align?: 'start' | 'end'
+  tooltip?: TooltipHint
 }
 
 /** Picks one option from a short list. One option is always selected. */
@@ -39,6 +42,7 @@ export function Select<Value extends string>({
   value,
   onChange,
   align = 'start',
+  tooltip,
 }: SelectProps<Value>) {
   const SelectedIcon = options.find((option) => option.value === value)?.icon
 
@@ -61,7 +65,7 @@ export function Select<Value extends string>({
         if (nextValue !== null) onChange(nextValue, { byKeyboard: event instanceof KeyboardEvent })
       }}
     >
-      {trigger}
+      {tooltip ? <Tooltip {...tooltip}>{trigger}</Tooltip> : trigger}
       <SelectContent
         align={align}
         sideOffset={4}

@@ -9,6 +9,7 @@
   "theme_system": "Sistema",
   "theme_light": "Claro",
   "theme_dark": "Oscuro",
+  "theme_toggle": "Cambiar tema",
   "world_clock_label": "Hora local",
   "city_panama": "Ciudad de Panamá",
   "city_london": "Londres",
