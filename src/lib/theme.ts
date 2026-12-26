@@ -23,17 +23,18 @@ function applyTheme(theme: Theme) {
   for (const listener of listeners) listener()
 }
 
+/** Applies and saves the theme. If storage is blocked, it lasts until the next page load. */
 export function setTheme(theme: Theme) {
   applyTheme(theme)
   try {
     if (theme === 'system') localStorage.removeItem(STORAGE_KEY)
     else localStorage.setItem(STORAGE_KEY, theme)
   } catch {
-    // Storage can be blocked. The theme still applies until the next page load.
+    return
   }
 }
 
-// Keeps other open tabs in step. `key` is null when storage is cleared.
+/** Keeps other open tabs in step. `key` is null when storage is cleared. */
 function handleStorage(event: StorageEvent) {
   if (event.key === STORAGE_KEY || event.key === null) applyTheme(parseTheme(event.newValue))
 }

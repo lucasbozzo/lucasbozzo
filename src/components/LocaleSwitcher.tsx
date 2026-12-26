@@ -1,7 +1,4 @@
 import { m } from '#/paraglide/messages'
-// Locale switcher refs:
-// - Paraglide docs: https://inlang.com/m/gerre34r/library-inlang-paraglideJs
-// - Router example: https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide#switching-locale
 import { getLocale, locales, setLocale, type Locale } from '#/paraglide/runtime'
 
 const localeNames: Record<Locale, string> = {
@@ -9,6 +6,10 @@ const localeNames: Record<Locale, string> = {
   'es-PA': 'Español',
 }
 
+/**
+ * @see https://inlang.com/m/gerre34r/library-inlang-paraglideJs
+ * @see https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide#switching-locale
+ */
 export default function ParaglideLocaleSwitcher() {
   const currentLocale = getLocale()
 

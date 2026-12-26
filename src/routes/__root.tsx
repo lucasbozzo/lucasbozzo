@@ -10,9 +10,11 @@ import { getLocale } from '#/paraglide/runtime'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
+  /**
+   * Other redirect strategies are possible.
+   * @see https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide#offline-redirect
+   */
   beforeLoad: async () => {
-    // Other redirect strategies are possible; see
-    // https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide#offline-redirect
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', getLocale())
     }

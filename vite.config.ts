@@ -17,7 +17,7 @@ const config = defineConfig({
       project: './project.inlang',
       outdir: './src/paraglide',
       strategy: ['url', 'baseLocale'],
-      // Short prefixes; <html lang> keeps the full tag. The unprefixed default must come last.
+      /** Short prefixes; `<html lang>` keeps the full tag. The unprefixed default must come last. */
       urlPatterns: [
         {
           pattern: ':protocol://:domain(.*)::port?/:path(.*)?',

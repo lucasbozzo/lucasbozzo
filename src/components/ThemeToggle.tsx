@@ -9,6 +9,7 @@ const themeNames: Record<Theme, () => string> = {
   dark: m.theme_dark,
 }
 
+/** Cycles through the themes. CSS picks the icon, so it is right before React loads. */
 export function ThemeToggle() {
   const theme = useTheme()
   const nextTheme = themes[(themes.indexOf(theme) + 1) % themes.length]
@@ -22,7 +23,6 @@ export function ThemeToggle() {
       onClick={() => setTheme(nextTheme)}
       className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg hover:bg-wash hover:text-ink"
     >
-      {/* CSS picks the icon, so it is right before React loads. */}
       <Monitor className="size-4 in-data-theme:hidden" />
       <Sun className="hidden size-4 in-data-[theme=light]:block" />
       <Moon className="hidden size-4 in-data-[theme=dark]:block" />
