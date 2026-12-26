@@ -2,6 +2,7 @@ import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-lat
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Bio } from '#/components/Bio'
+import { Courses } from '#/components/Courses'
 import { Goals } from '#/components/Goals'
 import { NowListening } from '#/components/NowListening'
 import { Socials } from '#/components/Socials'
@@ -45,6 +46,7 @@ function Home() {
       <NowListening listening={Route.useLoaderData().listening} />
       <Goals />
       <WorkExperience />
+      <Courses />
       <Socials />
     </div>
   )
