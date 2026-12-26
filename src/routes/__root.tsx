@@ -31,7 +31,8 @@ export const Route = createRootRoute({
     links: [
       {
         rel: 'icon',
-        href: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E',
+        type: 'image/svg+xml',
+        href: '/favicon.svg',
       },
       {
         rel: 'stylesheet',
