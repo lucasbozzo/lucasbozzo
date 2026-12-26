@@ -1,0 +1,29 @@
+import { Section } from '#/components/ui/Section'
+import { jobs } from '#/data/jobs'
+import { getYear } from '#/lib/month'
+import { m } from '#/paraglide/messages'
+
+export function WorkExperience() {
+  return (
+    <Section title={m.work_title()}>
+      <ul className="-my-1.5">
+        {jobs.map(({ role, company, start, end }) => (
+          <li
+            key={`${company}-${start}`}
+            className="group flex items-baseline justify-between gap-4 py-1.5"
+          >
+            <span className="transition-[color] duration-150 ease-[ease] group-hover:text-ink">
+              <span className="text-ink transition-[color] duration-150 ease-[ease] group-hover:text-on-accent">
+                {role()}
+              </span>
+              , {company}
+            </span>
+            <span className="text-sm whitespace-nowrap tabular-nums transition-[color] duration-150 ease-[ease] group-hover:text-on-accent">
+              {getYear(start)}–{end ? getYear(end) : m.work_present()}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}

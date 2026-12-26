@@ -2,6 +2,7 @@ import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-lat
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Bio } from '#/components/Bio'
+import { WorkExperience } from '#/components/WorkExperience'
 import { WorldClock } from '#/components/WorldClock'
 import { m } from '#/paraglide/messages'
 
@@ -31,6 +32,7 @@ function Home() {
           { city: m.city_valencia(), countryCode: 'ES', timeZone: 'Europe/Madrid' },
         ]}
       />
+      <WorkExperience />
     </div>
   )
 }
