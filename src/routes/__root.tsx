@@ -3,6 +3,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
+import { Favicon } from '#/components/Favicon'
 import { ThemeToggle } from '#/components/ThemeToggle'
 import { themeScript } from '#/lib/theme'
 import { getLocale } from '#/paraglide/runtime'
@@ -35,11 +36,6 @@ export const Route = createRootRoute({
     ],
     links: [
       {
-        rel: 'icon',
-        type: 'image/svg+xml',
-        href: '/favicon.svg',
-      },
-      {
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
@@ -61,6 +57,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <ScriptOnce>{themeScript}</ScriptOnce>
         <HeadContent />
+        <Favicon />
       </head>
       <body>
         <header className="flex justify-end px-8 pt-8">
