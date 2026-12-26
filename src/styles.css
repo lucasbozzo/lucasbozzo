@@ -41,11 +41,65 @@
   --text-3xl: 2rem;
   --text-3xl--line-height: 2.5rem;
   --text-3xl--letter-spacing: -0.021em;
+
+  /* light-dark(light, dark) follows `color-scheme`. Tailwind's default colors are removed. */
+  --color-*: initial;
+
+  --color-canvas: light-dark(#fafafa, #121212);
+  --color-surface: light-dark(#fff, #1c1c1c);
+  --color-sunken: light-dark(#f2f2f2, #1c1c1c);
+
+  --color-ink: light-dark(rgb(0 0 0 / 92%), rgb(255 255 255 / 93%));
+  --color-ink-muted: light-dark(rgb(0 0 0 / 66%), rgb(255 255 255 / 60%));
+  /* Decoration only: too faint for text people need to read. */
+  --color-ink-faint: light-dark(rgb(0 0 0 / 35%), rgb(255 255 255 / 33%));
+  /* Text on an ink background. */
+  --color-on-ink: light-dark(#fff, rgb(0 0 0 / 92%));
+
+  --color-line: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 8%));
+  --color-line-strong: light-dark(rgb(0 0 0 / 15%), rgb(255 255 255 / 19%));
+  --color-wash: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 5%));
+
+  --color-highlight: light-dark(#e9e5c9, #413c4b);
+  --color-on-highlight: light-dark(#635b30, #c8b6ed);
+
+  /* Accent tint for tags, notes and callouts. */
+  --color-warm: light-dark(#fbf4ea, #211a12);
+  --color-warm-line: light-dark(#efdfc8, #3a2e1f);
+  --color-on-warm: light-dark(#9a5b16, #dba968);
 }
 
 @layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    @apply border-line;
+  }
+
   body {
-    @apply text-base antialiased;
+    @apply bg-canvas text-base text-ink-muted antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  a,
+  strong {
+    @apply text-ink;
+  }
+
+  ::selection {
+    @apply bg-highlight text-on-highlight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
   }
 
   h1,
