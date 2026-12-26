@@ -58,9 +58,11 @@ GitHub Actions deploys the site to Cloudflare Workers ([`.github/workflows/ci.ym
 The site is served at `https://lucasbozzo.com`, set under `worker.domains` in `cloudflare.config.ts`. The first deploy creates the Worker and points the domain at it, so run it by hand:
 
 1. Check that `lucasbozzo.com` is an active domain in the Cloudflare account that will hold the Worker. The deploy fails if it is in another account.
-2. In the dashboard, under the domain's **DNS** > **Records**, write down what `lucasbozzo.com` points to now. You need it to go back to the previous site.
-3. In a terminal, run `pnpm exec cf auth login`, then `pnpm run deploy`. If `worker.env` declares secrets, use the commands under [Worker secrets](#worker-secrets) instead, because a deploy fails without them. The deploy asks before it replaces the domain's current target. Without a terminal, as on GitHub, it replaces it without asking.
+2. In the dashboard, under the domain's **DNS** > **Records**, check that nothing else uses `lucasbozzo.com`. The deploy cannot replace a record that Cloudflare Pages manages: delete it, then remove the domain from the Pages project. The previous site is offline until the deploy finishes.
+3. In a terminal, run `pnpm exec cf auth login`, then `pnpm run deploy`. If `worker.env` declares secrets, use the commands under [Worker secrets](#worker-secrets) instead, because a deploy fails without them.
 4. Open `https://lucasbozzo.com` and check the site.
+
+To send `http://` visitors to `https://`, turn on **Always Use HTTPS** in the dashboard, under **SSL/TLS** > **Edge Certificates**.
 
 To send `www.lucasbozzo.com` to the main address, in the dashboard:
 
