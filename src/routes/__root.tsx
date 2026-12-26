@@ -73,7 +73,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </div>
         <TanStackDevtools
           config={{
-            position: 'bottom-right',
+            triggerHidden: true,
           }}
           plugins={[
             {
