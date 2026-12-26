@@ -1,6 +1,19 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
+/* `dark:` follows the chosen theme, or the system when none is chosen. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(html:not([data-theme]), html:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
@@ -72,6 +85,16 @@
 @layer base {
   html {
     color-scheme: light dark;
+  }
+
+  /* Set by src/lib/theme.ts. Keep these as CSS rules: the build compiles light-dark(),
+     so an inline color-scheme style would have no effect in production. */
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   *,

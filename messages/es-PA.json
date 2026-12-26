@@ -5,5 +5,9 @@
   "example_message": "Te doy la bienvenida a mi sitio web.",
   "language_label": "Idioma",
   "current_locale": "Idioma actual: {locale}",
-  "learn_router": "Aprende Paraglide JS"
+  "learn_router": "Aprende Paraglide JS",
+  "theme_label": "Tema: {theme}",
+  "theme_system": "Sistema",
+  "theme_light": "Claro",
+  "theme_dark": "Oscuro"
 }
