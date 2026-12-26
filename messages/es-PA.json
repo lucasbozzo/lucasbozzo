@@ -9,5 +9,9 @@
   "theme_label": "Tema: {theme}",
   "theme_system": "Sistema",
   "theme_light": "Claro",
-  "theme_dark": "Oscuro"
+  "theme_dark": "Oscuro",
+  "world_clock_label": "Hora local",
+  "city_panama": "Ciudad de Panamá",
+  "city_london": "Londres",
+  "city_valencia": "Valencia"
 }
