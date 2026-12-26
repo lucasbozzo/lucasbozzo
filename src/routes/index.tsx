@@ -5,11 +5,15 @@ import { Bio } from '#/components/Bio'
 import { Socials } from '#/components/Socials'
 import { WorkExperience } from '#/components/WorkExperience'
 import { WorldClock } from '#/components/WorldClock'
+import { getHomeLinks, getHomeMeta } from '#/lib/home-metadata'
+import { getProfilePageData } from '#/lib/structured-data'
 import { m } from '#/paraglide/messages'
 
 export const Route = createFileRoute('/')({
   head: () => ({
+    meta: getHomeMeta(),
     links: [
+      ...getHomeLinks(),
       {
         rel: 'preload',
         as: 'font',
@@ -18,6 +22,7 @@ export const Route = createFileRoute('/')({
         crossOrigin: 'anonymous',
       },
     ],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify(getProfilePageData()) }],
   }),
   component: Home,
 })

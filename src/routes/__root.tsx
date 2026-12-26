@@ -4,6 +4,7 @@ import { HeadContent, ScriptOnce, Scripts, createRootRoute } from '@tanstack/rea
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
 import { Footer } from '#/components/Footer'
+import { SITE_NAME } from '#/lib/site'
 import { themeScript } from '#/lib/theme'
 import { getLocale } from '#/paraglide/runtime'
 
@@ -30,7 +31,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Lucas Bozzo',
+        title: SITE_NAME,
       },
     ],
     links: [
