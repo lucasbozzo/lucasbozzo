@@ -8,7 +8,9 @@
     "functions": ["clsx", "cn", "cva", "twMerge"]
   },
   "ignorePatterns": [
+    ".claude/skills/**",
     "pnpm-lock.yaml",
+    "skills-lock.json",
     "src/routeTree.gen.ts",
     "src/paraglide/**",
     "project.inlang/cache/**"

@@ -23,6 +23,11 @@ Before editing files for a substantial task:
 - Before finishing, run `pnpm exec oxlint --deny-warnings --format=agent` and `pnpm typecheck`.
 - Oxfmt owns formatting, including import and Tailwind class order. Do not hand-format or run Prettier.
 
+## UI components
+
+- Before using ui-sdk (`@ui-sdk/react`, `@ui-sdk/core`), follow the `ui-sdk` skill if it is installed, and read `node_modules/@ui-sdk/react/docs/llms.txt`.
+- To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it.
+
 ## Dev server
 
 - `pnpm dev` serves the app at `https://lucasbozzo.localhost` through portless. Linked Git worktrees get their own subdomain, so read the URL from the terminal output or `pnpm exec portless list`.
