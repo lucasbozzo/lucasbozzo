@@ -2,10 +2,12 @@ import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-lat
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Bio } from '#/components/Bio'
+import { NowListening } from '#/components/NowListening'
 import { Socials } from '#/components/Socials'
 import { WorkExperience } from '#/components/WorkExperience'
 import { WorldClock } from '#/components/WorldClock'
 import { getHomeLinks, getHomeMeta } from '#/lib/home-metadata'
+import { loadListening } from '#/lib/listening'
 import { getProfilePageData } from '#/lib/structured-data'
 import { m } from '#/paraglide/messages'
 
@@ -24,6 +26,7 @@ export const Route = createFileRoute('/')({
     ],
     scripts: [{ type: 'application/ld+json', children: JSON.stringify(getProfilePageData()) }],
   }),
+  loader: () => ({ listening: loadListening() }),
   component: Home,
 })
 
@@ -38,6 +41,7 @@ function Home() {
           { city: m.city_valencia(), countryCode: 'ES', timeZone: 'Europe/Madrid' },
         ]}
       />
+      <NowListening listening={Route.useLoaderData().listening} />
       <WorkExperience />
       <Socials />
     </div>

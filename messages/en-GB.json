@@ -14,6 +14,8 @@
   "city_panama": "Panama City",
   "city_london": "London",
   "city_valencia": "Valencia",
+  "listening_now": "Listening to",
+  "listening_last": "Last played",
   "bio_greeting": "Hey, I'm",
   "bio_role": "a Staff Engineer at",
   "bio_craft": "I like turning complicated things into interfaces that don't feel complicated.",
