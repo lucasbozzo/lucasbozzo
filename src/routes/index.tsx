@@ -22,20 +22,15 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-medium">Lucas Bozzo</h1>
-      <div className="mt-4">
-        <Bio />
-      </div>
-      <div className="mt-8">
-        <WorldClock
-          places={[
-            { city: m.city_panama(), countryCode: 'PA', timeZone: 'America/Panama' },
-            { city: m.city_london(), countryCode: 'GB', timeZone: 'Europe/London' },
-            { city: m.city_valencia(), countryCode: 'ES', timeZone: 'Europe/Madrid' },
-          ]}
-        />
-      </div>
+    <div className="space-y-14 pt-[11dvh] pb-16">
+      <Bio />
+      <WorldClock
+        places={[
+          { city: m.city_panama(), countryCode: 'PA', timeZone: 'America/Panama' },
+          { city: m.city_london(), countryCode: 'GB', timeZone: 'Europe/London' },
+          { city: m.city_valencia(), countryCode: 'ES', timeZone: 'Europe/Madrid' },
+        ]}
+      />
     </div>
   )
 }

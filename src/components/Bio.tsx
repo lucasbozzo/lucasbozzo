@@ -3,8 +3,8 @@ import { m } from '#/paraglide/messages'
 
 export function Bio() {
   return (
-    <div className="max-w-md space-y-4">
-      <p>
+    <div className="space-y-6">
+      <p className="text-2xl">
         {m.bio_greeting()}{' '}
         <ExternalLink href="https://www.linkedin.com/in/lucas-bozzo/">Lucas</ExternalLink>,{' '}
         {m.bio_role()} <ExternalLink href="https://www.landytech.com">Landytech</ExternalLink>.{' '}

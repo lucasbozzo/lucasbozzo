@@ -63,10 +63,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <header className="flex justify-end px-8 pt-8">
-          <ThemeToggle />
-        </header>
-        {children}
+        <div className="mx-auto box-content flex min-h-dvh max-w-page flex-col px-8">
+          <header className="flex items-center justify-between pt-8">
+            <h1 className="font-medium">Lucas Bozzo</h1>
+            <ThemeToggle />
+          </header>
+          {children}
+        </div>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

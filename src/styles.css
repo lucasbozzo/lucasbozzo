@@ -84,6 +84,10 @@
   --color-accent-line: light-dark(#efdfc8, #392f4d);
   --color-on-accent: light-dark(#9a5b16, #b79ff0);
 
+  /* Width of the text, without padding. `ch` is the width of "0", which is wide in Inter, so 51ch
+     fits about 70 characters per line. The comfortable range for reading is 50-75. */
+  --container-page: 51ch;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
