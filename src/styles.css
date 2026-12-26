@@ -181,6 +181,176 @@
   }
 }
 
+/* Dusk: how the page changes theme. Started by src/lib/dusk.ts.
+
+   The new page lies on top, clipped to a circle larger than the window. The edge of the circle is
+   the horizon. It moves in until it covers the old page: down at sunset, up at sunrise. */
+:root {
+  --dusk-radius: max(125vw, 100lvh);
+  /* How far the horizon curves away at the sides of the window, at most. */
+  --dusk-sag: calc(var(--dusk-radius) * 0.084);
+  /* How far the light reaches to each side of the horizon. */
+  --dusk-reach: clamp(110px, 20lvh, 200px);
+  --dusk-motion: 550ms cubic-bezier(0.3, 0.1, 0.45, 1) both;
+
+  /* Where the circle's centre and the light start and end. */
+  --dusk-circle-from: calc(-1 * var(--dusk-reach) - var(--dusk-radius));
+  --dusk-circle-to: calc(100lvh + var(--dusk-sag) + var(--dusk-reach) - var(--dusk-radius));
+  --dusk-light-from: -100%;
+  --dusk-light-to: 100lvh;
+
+  &:has(.dusk-glow[data-dusk='sunrise']) {
+    --dusk-circle-from: calc(100lvh + var(--dusk-reach) + var(--dusk-radius));
+    --dusk-circle-to: calc(var(--dusk-radius) - var(--dusk-sag) - var(--dusk-reach));
+    --dusk-light-from: 100lvh;
+    --dusk-light-to: -100%;
+  }
+}
+
+/* A very dim light at the end of the page where the next sweep comes from: dusk above the light
+   page, dawn below the dark one. Its curve is the sweep's horizon. It scrolls with the page. */
+body {
+  position: relative;
+}
+
+body::before {
+  --halo-dusk: light-dark(rgb(255 150 78 / 9%), transparent);
+  --halo-dusk-soft: light-dark(rgb(255 170 116 / 3.5%), transparent);
+  --halo-dawn: light-dark(transparent, rgb(84 108 190 / 13%));
+  --halo-dawn-soft: light-dark(transparent, rgb(84 108 190 / 5%));
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background:
+    radial-gradient(
+      circle var(--dusk-radius) at 50% calc(-1 * var(--dusk-radius)),
+      var(--halo-dusk) 100%,
+      var(--halo-dusk-soft) calc(100% + var(--dusk-reach) * 0.4),
+      transparent calc(100% + var(--dusk-reach))
+    ),
+    radial-gradient(
+      circle var(--dusk-radius) at 50% calc(100% + var(--dusk-radius)),
+      var(--halo-dawn) 100%,
+      var(--halo-dawn-soft) calc(100% + var(--dusk-reach) * 0.4),
+      transparent calc(100% + var(--dusk-reach))
+    );
+}
+
+.dusk-glow {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  height: calc(var(--dusk-reach) * 2 + var(--dusk-sag));
+  pointer-events: none;
+  view-transition-name: dusk-glow;
+  background: radial-gradient(
+    circle var(--dusk-radius) at 50% var(--dusk-centre),
+    transparent calc(100% - var(--dusk-reach)),
+    var(--dusk-new-far) calc(100% - var(--dusk-reach) * 0.62),
+    var(--dusk-new-mid) calc(100% - var(--dusk-reach) * 0.3),
+    var(--dusk-new-near) calc(100% - var(--dusk-reach) * 0.08),
+    var(--dusk-horizon) 100%,
+    var(--dusk-old-near) calc(100% + var(--dusk-reach) * 0.08),
+    var(--dusk-old-mid) calc(100% + var(--dusk-reach) * 0.3),
+    var(--dusk-old-far) calc(100% + var(--dusk-reach) * 0.62),
+    transparent calc(100% + var(--dusk-reach))
+  );
+
+  /* The old page is day, the new one night. */
+  &[data-dusk='sunset'] {
+    --dusk-centre: calc(var(--dusk-reach) + var(--dusk-sag) - var(--dusk-radius));
+    --dusk-old-far: rgb(255 196 160 / 16%);
+    --dusk-old-mid: rgb(255 170 116 / 38%);
+    --dusk-old-near: rgb(255 150 78 / 72%);
+    --dusk-horizon: rgb(255 164 72 / 95%);
+    --dusk-new-near: rgb(236 88 28 / 85%);
+    --dusk-new-mid: rgb(178 42 78 / 58%);
+    --dusk-new-far: rgb(76 48 130 / 35%);
+  }
+
+  /* The old page is night, the new one day. */
+  &[data-dusk='sunrise'] {
+    --dusk-centre: calc(var(--dusk-reach) + var(--dusk-radius));
+    --dusk-old-far: rgb(64 88 160 / 35%);
+    --dusk-old-mid: rgb(204 128 176 / 55%);
+    --dusk-old-near: rgb(255 168 160 / 82%);
+    --dusk-horizon: rgb(255 226 158 / 95%);
+    --dusk-new-near: rgb(255 224 164 / 72%);
+    --dusk-new-mid: rgb(255 230 190 / 45%);
+    --dusk-new-far: rgb(255 236 214 / 20%);
+  }
+}
+
+/* Browsers draw the old page as a still picture. With a name of its own, the open list of a select
+   stays out of it and can fade. The new page has the glow, and there the list has no name: browsers
+   stop the whole sweep when a named element leaves the page. */
+:root:not(:has(.dusk-glow)) [data-slot='select-content'] {
+  view-transition-name: select-content;
+}
+
+/* Only while the glow exists, so other view transitions keep their own animations. */
+:root:has(.dusk-glow) {
+  &::view-transition-old(root),
+  &::view-transition-new(root),
+  &::view-transition-new(dusk-glow) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-new(root) {
+    z-index: 1;
+    animation: dusk-cover var(--dusk-motion);
+  }
+
+  &::view-transition-group(dusk-glow) {
+    animation: dusk-light var(--dusk-motion);
+  }
+
+  &::view-transition-old(select-content) {
+    animation: dusk-fade 150ms var(--ease-out) reverse both;
+  }
+}
+
+@keyframes dusk-cover {
+  from {
+    clip-path: circle(var(--dusk-radius) at 50% var(--dusk-circle-from));
+  }
+
+  to {
+    clip-path: circle(var(--dusk-radius) at 50% var(--dusk-circle-to));
+  }
+}
+
+@keyframes dusk-light {
+  from {
+    transform: translateY(var(--dusk-light-from));
+  }
+
+  to {
+    transform: translateY(var(--dusk-light-to));
+  }
+}
+
+/* No movement: the new theme fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .dusk-glow {
+    display: none;
+  }
+
+  :root:has(.dusk-glow)::view-transition-new(root) {
+    animation: dusk-fade 200ms ease;
+  }
+}
+
+@keyframes dusk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 html,
 body,
 #app {

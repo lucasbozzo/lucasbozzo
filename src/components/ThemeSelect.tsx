@@ -1,7 +1,8 @@
 import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
 
 import { Select } from '#/components/ui/Select'
-import { setTheme, themes, useTheme, type Theme } from '#/lib/theme'
+import { changeAtOnce, changeWithDusk } from '#/lib/dusk'
+import { isDark, setTheme, themes, useTheme, type Theme } from '#/lib/theme'
 import { m } from '#/paraglide/messages'
 
 const themeNames: Record<Theme, () => string> = {
@@ -16,6 +17,14 @@ const themeIcons: Record<Theme, LucideIcon> = {
   dark: Moon,
 }
 
+/** Animates only a click or tap that changes how the page looks. Keyboard changes are immediate. */
+function changeTheme(theme: Theme, nextTheme: Theme, byKeyboard: boolean) {
+  const applyChange = () => setTheme(nextTheme)
+
+  if (byKeyboard || isDark(theme) === isDark(nextTheme)) changeAtOnce(applyChange)
+  else changeWithDusk(isDark(nextTheme) ? 'sunset' : 'sunrise', applyChange)
+}
+
 export function ThemeSelect() {
   const theme = useTheme()
 
@@ -28,7 +37,7 @@ export function ThemeSelect() {
         icon: themeIcons[value],
       }))}
       value={theme}
-      onChange={setTheme}
+      onChange={(nextTheme, { byKeyboard }) => changeTheme(theme, nextTheme, byKeyboard)}
       align="end"
     />
   )

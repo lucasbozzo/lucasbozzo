@@ -17,12 +17,17 @@ export type SelectOption<Value extends string> = {
   lang?: string
 }
 
+type SelectChangeDetails = {
+  /** Whether a key made the choice, not a click or tap. */
+  byKeyboard: boolean
+}
+
 type SelectProps<Value extends string> = {
   /** Names the control for screen readers. It is not shown. */
   label: string
   options: readonly SelectOption<Value>[]
   value: Value
-  onChange: (value: Value) => void
+  onChange: (value: Value, details: SelectChangeDetails) => void
   /** Edge of the button that the list lines up with. */
   align?: 'start' | 'end'
 }
@@ -52,8 +57,8 @@ export function Select<Value extends string>({
     <SelectRoot
       items={options.map((option) => ({ value: option.value, label: option.label }))}
       value={value}
-      onValueChange={(nextValue) => {
-        if (nextValue !== null) onChange(nextValue)
+      onValueChange={(nextValue, { event }) => {
+        if (nextValue !== null) onChange(nextValue, { byKeyboard: event instanceof KeyboardEvent })
       }}
     >
       {trigger}

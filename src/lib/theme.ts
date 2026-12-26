@@ -34,6 +34,12 @@ export function setTheme(theme: Theme) {
   }
 }
 
+/** Whether the page looks dark with this theme, which for "system" depends on the device. */
+export function isDark(theme: Theme) {
+  if (theme === 'system') return window.matchMedia('(prefers-color-scheme: dark)').matches
+  return theme === 'dark'
+}
+
 /** Keeps other open tabs in step. `key` is null when storage is cleared. */
 function handleStorage(event: StorageEvent) {
   if (event.key === STORAGE_KEY || event.key === null) applyTheme(parseTheme(event.newValue))
