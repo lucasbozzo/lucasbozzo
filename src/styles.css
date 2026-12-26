@@ -82,6 +82,43 @@
   --color-warm: light-dark(#fbf4ea, #211a12);
   --color-warm-line: light-dark(#efdfc8, #3a2e1f);
   --color-on-warm: light-dark(#9a5b16, #dba968);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* A faint line under the text. On hover a strong line draws over it from the left, then leaves
+   through the right. Backgrounds follow text across lines, which a pseudo-element cannot. */
+@utility link-underline {
+  background-image:
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-line-strong), var(--color-line-strong));
+  background-position:
+    100% 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0 1px,
+    100% 1px;
+  box-decoration-break: clone;
+  transition: background-size 200ms var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+      transition-duration: 180ms;
+    }
+  }
+
+  &:active {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition-duration: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @layer base {
