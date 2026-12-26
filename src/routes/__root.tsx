@@ -3,7 +3,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-import { ThemeToggle } from '#/components/ThemeToggle'
+import { Footer } from '#/components/Footer'
 import { themeScript } from '#/lib/theme'
 import { getLocale } from '#/paraglide/runtime'
 
@@ -64,11 +64,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <div className="mx-auto box-content flex min-h-dvh max-w-page flex-col px-8">
-          <header className="flex items-center justify-between pt-8">
+          <header className="pt-8">
             <h1 className="font-medium">Lucas Bozzo</h1>
-            <ThemeToggle />
           </header>
           {children}
+          <Footer />
         </div>
         <TanStackDevtools
           config={{
