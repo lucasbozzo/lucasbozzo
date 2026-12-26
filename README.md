@@ -46,14 +46,46 @@ If you prefer not to use Tailwind CSS:
 2. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
 3. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
 
-## Deploy to Cloudflare Workers
+## Deployment
 
-1. Sign in with `pnpm exec cf auth login`.
-2. Run your package manager's `deploy` script to build and deploy the app.
+GitHub Actions deploys the site to Cloudflare Workers ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
 
-To upload secrets on the first deploy, build the app and run `pnpm exec cf deploy --prebuilt --secrets-file .env`. Keep the secrets file out of version control. To update a secret on an existing Worker, run `pnpm exec cf workers secrets update MY_VAR --type secret_text --worker lucasbozzo`.
+- Pull requests run lint, format check, build, typecheck and a deploy dry run. They never receive secrets.
+- Pushes to `main` run the same checks, then deploy the build that passed them.
 
-Set public values under `worker.env` in `cloudflare.config.ts`. For KV, D1, R2, and Durable Object bindings, see the [Cloudflare config reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+### First deploy
+
+The site is served at `https://lucasbozzo.com`, set under `worker.domains` in `cloudflare.config.ts`. The first deploy creates the Worker and points the domain at it, so run it by hand:
+
+1. Check that `lucasbozzo.com` is an active domain in the Cloudflare account that will hold the Worker. The deploy fails if it is in another account.
+2. In the dashboard, under the domain's **DNS** > **Records**, write down what `lucasbozzo.com` points to now. You need it to go back to the previous site.
+3. In a terminal, run `pnpm exec cf auth login`, then `pnpm run deploy`. If `worker.env` declares secrets, use the commands under [Worker secrets](#worker-secrets) instead, because a deploy fails without them. The deploy asks before it replaces the domain's current target. Without a terminal, as on GitHub, it replaces it without asking.
+4. Open `https://lucasbozzo.com` and check the site.
+
+To send `www.lucasbozzo.com` to the main address, in the dashboard:
+
+1. Under **DNS** > **Records**, add a proxied `A` record named `www` that points to `192.0.2.0`, a placeholder address.
+2. Under **Rules**, create the redirect rule [Redirect from WWW to root](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/), with the request URL `http*://www.lucasbozzo.com/*`, the target URL `https://lucasbozzo.com/${2}`, status code 301 and the query string preserved.
+
+### Deploys from GitHub
+
+The deploy job reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the secrets of the `production` environment on GitHub. The token needs the Workers `Editor` role on the `lucasbozzo` Worker. According to Cloudflare, that is enough while `worker.domains` stays the same. If a deploy fails on the custom domain, or to change `worker.domains`, add `Zone` > `Workers Routes` > `Write` for `lucasbozzo.com` only.
+
+### Worker secrets
+
+Secrets the site reads at runtime live on the Worker, not on GitHub. Deploys keep them.
+
+1. Declare the name in `cloudflare.config.ts`, under `worker.env`: `MY_SECRET: bindings.secret()`, with `bindings` imported from `cf/config`.
+2. For local development, put the value in `.env`, which Git ignores.
+3. Before pushing the code that needs it, set the value on the Worker. The command asks for it without showing it:
+
+```bash
+pnpm exec cf workers secrets update MY_SECRET --type secret_text --worker lucasbozzo
+```
+
+If the Worker does not exist yet, build it and upload the secrets with the first deploy: `pnpm build`, then `pnpm exec cf deploy --prebuilt --secrets-file <file>`. Use a file that holds only Worker secrets.
+
+Public values also go under `worker.env`. For other bindings, see the [Cloudflare config reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
 # Paraglide i18n
 
