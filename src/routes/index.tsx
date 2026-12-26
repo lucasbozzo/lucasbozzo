@@ -1,6 +1,7 @@
 import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { Bio } from '#/components/Bio'
 import { WorldClock } from '#/components/WorldClock'
 import { m } from '#/paraglide/messages'
 
@@ -23,9 +24,9 @@ function Home() {
   return (
     <div className="p-8">
       <h1 className="text-2xl font-medium">Lucas Bozzo</h1>
-      <p className="mt-4">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
+      <div className="mt-4">
+        <Bio />
+      </div>
       <div className="mt-8">
         <WorldClock
           places={[

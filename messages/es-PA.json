@@ -13,5 +13,10 @@
   "world_clock_label": "Hora local",
   "city_panama": "Ciudad de Panamá",
   "city_london": "Londres",
-  "city_valencia": "Valencia"
+  "city_valencia": "Valencia",
+  "bio_greeting": "Hola, soy",
+  "bio_role": "Staff Engineer en",
+  "bio_craft": "Me gusta convertir cosas complicadas en interfaces que no lo parezcan.",
+  "bio_places": "Nací en Colombia, crecí en Panamá y me mojé en Londres. Ahora vivo en Valencia, donde se almuerza a las dos, como debe ser.",
+  "bio_clocks": "Los relojes de abajo están para no llamar a nadie a las cuatro de la mañana."
 }
