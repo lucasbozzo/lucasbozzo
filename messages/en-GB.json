@@ -51,5 +51,10 @@
   "job_atesis_screens": "Developed 5+ new screens for Credit Card Management software, including backend logic using ASP.NET and SQL Server.",
   "job_atesis_ux": "Implemented UI/UX improvements in multiple Credit Card Management system pages (e.g., colour schemes, forms).",
   "job_atesis_consultancy": "Provided consultancy on architecture designs, best practices, and technological solutions for client projects.",
+  "goals_title": "Goals",
+  "goal_robotics": "Break into robotics",
+  "goal_robotics_detail": "Software that moves things, not just pixels.",
+  "goal_body": "Transform my body",
+  "goal_body_detail": "Three hikes will tell me if it worked.",
   "socials_title": "Socials"
 }

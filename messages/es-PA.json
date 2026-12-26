@@ -51,5 +51,10 @@
   "job_atesis_screens": "Desarrollé más de 5 pantallas nuevas para un software de gestión de tarjetas de crédito, incluida la lógica de backend con ASP.NET y SQL Server.",
   "job_atesis_ux": "Implementé mejoras de UI/UX en varias páginas del sistema de gestión de tarjetas de crédito (por ejemplo, esquemas de color y formularios).",
   "job_atesis_consultancy": "Brindé consultoría sobre diseños de arquitectura, buenas prácticas y soluciones tecnológicas para proyectos de clientes.",
+  "goals_title": "Metas",
+  "goal_robotics": "Entrar en la robótica",
+  "goal_robotics_detail": "Software que mueva cosas, no solo píxeles.",
+  "goal_body": "Transformar mi cuerpo",
+  "goal_body_detail": "Tres rutas de senderismo me dirán si funcionó.",
   "socials_title": "Redes"
 }

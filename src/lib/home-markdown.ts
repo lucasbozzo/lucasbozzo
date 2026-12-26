@@ -1,3 +1,4 @@
+import { goals, type Goal } from '#/data/goals'
 import { jobs, type Job } from '#/data/jobs'
 import { links } from '#/data/links'
 import { getIntroduction } from '#/lib/introduction'
@@ -9,6 +10,10 @@ function toJobItem({ role, company, start, end }: Job) {
   return `- ${role()}, ${company} (${getYear(start)}–${end ? getYear(end) : m.work_present()})`
 }
 
+function toGoalItem({ name, detail }: Goal) {
+  return `- **${name()}.** ${detail()}`
+}
+
 /** The home page as Markdown, in the current language. Like the page, it leaves out the CV details. */
 export function getHomeMarkdown() {
   return `# ${SITE_NAME}
@@ -16,6 +21,10 @@ export function getHomeMarkdown() {
 ${getIntroduction()}
 
 ${m.bio_places()}
+
+## ${m.goals_title()}
+
+${goals.map(toGoalItem).join('\n')}
 
 ## ${m.work_title()}
 
