@@ -1,0 +1,34 @@
+# https://lefthook.dev/configuration/
+
+pre-commit:
+  piped: true
+  commands:
+    lint:
+      priority: 1
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    format:
+      priority: 2
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+# Build commit messages with commitizen. Git passes the message source as {2} when a
+# message already exists (-m, --amend, merges, VS Code), so only plain `git commit` prompts.
+prepare-commit-msg:
+  commands:
+    commitizen:
+      interactive: true
+      run: |
+        case "{2}" in
+          message | merge | squash | commit) ;;
+          *) pnpm exec cz --hook ;;
+        esac
+      env:
+        LEFTHOOK: '0'
+
+# Validate commit messages with commitlint
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
