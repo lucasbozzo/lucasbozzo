@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/geist-mono';
 
 /* `dark:` follows the chosen theme, or the system when none is chosen. */
 @custom-variant dark {
@@ -16,6 +17,7 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   /* Only the weights below exist. Prefer color over weight for hierarchy. */
   --font-weight-*: initial;

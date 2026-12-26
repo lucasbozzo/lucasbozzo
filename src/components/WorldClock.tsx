@@ -50,13 +50,13 @@ function PlaceRow({ place, now }: { place: Place; now: number }) {
       <time
         dateTime={new Date(now).toISOString()}
         suppressHydrationWarning
-        className="pr-2 text-right whitespace-nowrap tabular-nums transition-[color] duration-150 ease-[ease] group-hover:text-on-warm"
+        className="pr-2 text-right font-mono whitespace-nowrap transition-[color] duration-150 ease-[ease] group-hover:text-on-warm"
       >
         {timeFormat.format(now)}
       </time>
       <span
         suppressHydrationWarning
-        className="transition-[color] duration-150 ease-[ease] group-hover:text-ink"
+        className="font-mono transition-[color] duration-150 ease-[ease] group-hover:text-ink"
       >
         {getTimeZoneCode(timeZone, countryCode, now)}
       </span>

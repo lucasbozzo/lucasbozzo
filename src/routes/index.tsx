@@ -1,9 +1,23 @@
+import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { WorldClock } from '#/components/WorldClock'
 import { m } from '#/paraglide/messages'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => ({
+    links: [
+      {
+        rel: 'preload',
+        as: 'font',
+        type: 'font/woff2',
+        href: geistMonoLatin,
+        crossOrigin: 'anonymous',
+      },
+    ],
+  }),
+  component: Home,
+})
 
 function Home() {
   return (
