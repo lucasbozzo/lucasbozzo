@@ -1,4 +1,6 @@
-Welcome to your new TanStack Start app!
+# Lucas Bozzo
+
+My personal site, built with TanStack Start and deployed to Cloudflare Workers.
 
 # Getting Started
 
@@ -40,17 +42,16 @@ This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
 
 If you prefer not to use Tailwind CSS:
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+1. Replace the Tailwind import in `src/styles.css` with your own styles
+2. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
+3. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
 
 ## Deploy to Cloudflare Workers
 
 1. Sign in with `pnpm exec cf auth login`.
 2. Run your package manager's `deploy` script to build and deploy the app.
 
-To upload secrets on the first deploy, build the app and run `pnpm exec cf deploy --prebuilt --secrets-file .env`. Keep the secrets file out of version control. To update a secret on an existing Worker, run `pnpm exec cf workers secrets update MY_VAR --type secret_text --worker tanstack-start-app`. Use your Worker name if you changed it.
+To upload secrets on the first deploy, build the app and run `pnpm exec cf deploy --prebuilt --secrets-file .env`. Keep the secrets file out of version control. To update a secret on an existing Worker, run `pnpm exec cf workers secrets update MY_VAR --type secret_text --worker lucasbozzo`.
 
 Set public values under `worker.env` in `cloudflare.config.ts`. For KV, D1, R2, and Durable Object bindings, see the [Cloudflare config reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
@@ -106,7 +107,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
+      { title: 'Lucas Bozzo' },
     ],
   }),
   shellComponent: ({ children }) => (
