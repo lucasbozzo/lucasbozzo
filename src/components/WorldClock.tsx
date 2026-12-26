@@ -50,7 +50,7 @@ function PlaceRow({ place, now }: { place: Place; now: number }) {
       <time
         dateTime={new Date(now).toISOString()}
         suppressHydrationWarning
-        className="pr-2 text-right font-mono whitespace-nowrap transition-[color] duration-150 ease-[ease] group-hover:text-on-warm"
+        className="pr-2 text-right font-mono whitespace-nowrap transition-[color] duration-150 ease-[ease] group-hover:text-on-accent"
       >
         {timeFormat.format(now)}
       </time>

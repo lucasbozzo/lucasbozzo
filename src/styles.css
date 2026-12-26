@@ -78,10 +78,11 @@
   --color-highlight: light-dark(#e9e5c9, #413c4b);
   --color-on-highlight: light-dark(#635b30, #c8b6ed);
 
-  /* Accent tint for tags, notes and callouts. */
-  --color-warm: light-dark(#fbf4ea, #211a12);
-  --color-warm-line: light-dark(#efdfc8, #3a2e1f);
-  --color-on-warm: light-dark(#9a5b16, #dba968);
+  /* Dusk orange in light; in dark, a stronger violet from the same family as the text highlight.
+     `on-accent` is for text and icons, the other two are a tint and its border. */
+  --color-accent: light-dark(#fbf4ea, #1d1826);
+  --color-accent-line: light-dark(#efdfc8, #392f4d);
+  --color-on-accent: light-dark(#9a5b16, #b79ff0);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
