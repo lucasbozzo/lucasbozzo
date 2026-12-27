@@ -135,7 +135,8 @@
   /* Set by src/lib/theme.ts. Keep these as CSS rules: the build compiles light-dark(),
      so an inline color-scheme style would have no effect in production. */
   html[data-theme='light'] {
-    color-scheme: light;
+    /* `only` stops Safari's Adaptive Dark Mode from darkening the page on a dark device. */
+    color-scheme: light only;
   }
 
   html[data-theme='dark'] {
