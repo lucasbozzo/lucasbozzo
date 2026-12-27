@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150">
+  <defs>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="500" cy="1766" r="1762">
+      <stop offset="0.9296" stop-color="#ffecd6" stop-opacity="0" />
+      <stop offset="0.9430" stop-color="#ffdcb4" stop-opacity="0.3" />
+      <stop offset="0.9543" stop-color="#ffc88c" stop-opacity="0.45" />
+      <stop offset="0.9620" stop-color="#ffb464" stop-opacity="0.7" />
+      <stop offset="0.9648" stop-color="#ff9e48" stop-opacity="0.95" />
+      <stop offset="0.9676" stop-color="#ffa8a0" stop-opacity="0.6" />
+      <stop offset="0.9753" stop-color="#cc80b0" stop-opacity="0.3" />
+      <stop offset="0.9866" stop-color="#4058a0" stop-opacity="0.1" />
+      <stop offset="1.0000" stop-color="#4058a0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="ends">
+      <rect width="1000" height="150" fill="url(#fade)" />
+    </mask>
+  </defs>
+  <rect width="1000" height="150" fill="url(#light)" mask="url(#ends)" />
+</svg>
