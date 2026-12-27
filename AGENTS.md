@@ -31,15 +31,45 @@ Before editing files for a substantial task:
 ## Components and blocks
 
 - A **component** is agnostic: it takes everything through props, works with any content in any layout, and knows nothing about this site's messages, routes or data. It lives in `src/components/ui`.
-- A **block** arranges components for this site. It may use messages, routes, data and layout assumptions. It lives in `src/components`.
+- A **block** arranges components for this site. It may use messages, routes, data and layout assumptions. [Where code lives](#where-code-lives) decides its folder.
 - Think component first: build a block from existing components, then ui-sdk, and only then from raw HTML.
 - Start every new pattern as a block. Promote it to a component once a second, different use needs the same thing, and strip out what is specific to this site as you move it.
 
 ## JSX and hooks
 
 - JSX is a representation of state: a component calls hooks, derives values, and returns markup.
-- State lives in hooks. A lone `useState` or `useReducer` can sit in the component that uses it. Once it comes with an Effect, a subscription, storage or transition logic, move it all into a custom hook in `src/lib`, named for its purpose (`useTheme`, `useCurrentSecond`).
-- Put formatting, parsing and platform workarounds in plain functions in `src/lib`. Only functions that call hooks start with `use`.
+- State lives in hooks. A lone `useState` or `useReducer` can sit in the component that uses it. Once it comes with an Effect, a subscription, storage or transition logic, move it all into a custom hook, named for its purpose (`useTheme`, `useCurrentSecond`).
+- Only functions that call hooks start with `use`.
+
+## Where code lives
+
+Code sits in one of three layers. Each layer may import only from the layers below it, and lint enforces that:
+
+1. **App**, `src/routes`: pages, the layout around them, and whatever combines several features, such as the page's metadata. Files that are not pages go in a folder that starts with `-`, such as `-home/`, because the router turns every other file into a page.
+2. **Features**, `src/features/<name>`: most code. A feature is one thing the site does or shows, such as `theme` or `world-clock`, and works without the other features.
+3. **Shared**: code without a feature, in `src/components/ui`, `src/hooks`, `src/lib`, `src/types` and `src/utils`.
+
+**Colocate** all code, whatever its kind, at the closest place that covers everything that imports it:
+
+- Used by one feature: in that feature.
+- Used by one route: in that route's `-` folder.
+- Used by several features, or by a feature and a route that does not get it from the feature: promote it to shared.
+- Two features that need each other: combine them in a route and pass props or `children`, or merge them if they are really one.
+
+When a change adds or removes an importer, move the code in the same change.
+
+Inside a feature, group files by kind, and create only the folders it needs:
+
+- `components`: its blocks.
+- `hooks`: custom hooks, one per file, named after the hook: `useTheme` is in `use-theme.ts`.
+- `api`: requests and server functions.
+- `stores`: state that lives outside React.
+- `data`: content of the site.
+- `utils`: plain functions without state or requests, for formatting, parsing and platform workarounds.
+- `lib`: other modules, such as an animation.
+- `types`: types that several of its files use.
+
+Import a feature's own files by relative path and everything else through `#/`. Import each file directly instead of adding an `index.ts` that re-exports, which can stop Vite from dropping unused code.
 
 ## Comments
 
@@ -52,7 +82,7 @@ Give each piece of state one owner. Take the first that fits:
 1. **Derived**: computable from props or other state. Compute it during render; React Compiler memoizes it.
 2. **Server data**: load it in the route `loader` through a server function. It is a cache, so read it with `Route.useLoaderData()`, and call `router.invalidate()` after a mutation.
 3. **URL**: anything a reload, shared link or back button should restore, such as filters, tabs and pages. Declare it with `validateSearch` and read it with `Route.useSearch()`.
-4. **Browser**: storage, media queries, the clock. Subscribe with `useSyncExternalStore`, as `src/lib/theme.ts` does.
+4. **Browser**: storage, media queries, the clock. Subscribe with `useSyncExternalStore`, as `useTheme` does.
 5. **Local**: everything else, in the component that uses it. When siblings need it, lift it to their closest common parent.
 
 Shape and updates:
@@ -62,7 +92,7 @@ Shape and updates:
 - Update state in the event handler that caused the change. Effects are for synchronizing with something outside React.
 - To reset a component's state when its subject changes, give it a `key`.
 - To avoid passing props through many layers, pass JSX as `children` first, then use a context placed close to its consumers. Ask before adding a state or data-fetching library.
-- When the server and browser render different values, React keeps the server's text under `suppressHydrationWarning`. Replace the element after hydration with a `key` from `useHydrated()`, as `src/components/WorldClock.tsx` does.
+- When the server and browser render different values, React keeps the server's text under `suppressHydrationWarning`. Replace the element after hydration with a `key` from `useHydrated()`, as `WorldClock.tsx` does.
 
 ## Dev server
 
