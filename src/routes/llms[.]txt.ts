@@ -11,7 +11,7 @@ function getLlmsText() {
 
 ## Pages
 
-- [Home](${getLocalizedUrl('/index.md', 'en-GB')}): Bio, work experience and social profiles, in English
+- [Home](${getLocalizedUrl('/index.md', 'en-GB')}): Everything about Lucas on this site, in English
 - [Inicio](${getLocalizedUrl('/index.md', 'es-PA')}): The same page, in Spanish
 `
 }
