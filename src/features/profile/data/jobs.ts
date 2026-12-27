@@ -4,6 +4,8 @@ import type { Month } from '#/utils/month'
 export type Job = {
   role: () => string
   company: string
+  /** The company's website. Leave it out when it has none. */
+  companyUrl?: string
   place: () => string
   start: Month
   /** The last month worked. Leave it out for a current job. */
@@ -12,18 +14,20 @@ export type Job = {
   highlights: (() => string)[]
 }
 
+const landytech = { company: 'Landytech', companyUrl: 'https://www.landytech.com' }
+
 /** Newest first. */
 export const jobs: Job[] = [
   {
     role: m.job_landytech_staff_role,
-    company: 'Landytech',
+    ...landytech,
     place: m.city_valencia,
     start: '2025-08',
     highlights: [],
   },
   {
     role: m.job_landytech_senior_role,
-    company: 'Landytech',
+    ...landytech,
     place: m.city_london,
     start: '2023-08',
     end: '2025-08',
@@ -31,7 +35,7 @@ export const jobs: Job[] = [
   },
   {
     role: m.job_landytech_frontend_role,
-    company: 'Landytech',
+    ...landytech,
     place: m.city_london,
     start: '2021-07',
     end: '2023-08',
@@ -60,6 +64,7 @@ export const jobs: Job[] = [
   {
     role: m.job_copa_role,
     company: 'Copa Airlines',
+    companyUrl: 'https://www.copaair.com',
     place: m.city_panama,
     start: '2017-04',
     end: '2019-08',
