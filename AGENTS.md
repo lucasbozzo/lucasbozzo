@@ -23,6 +23,14 @@ Before editing files for a substantial task:
 - Before finishing, run `pnpm exec oxlint --deny-warnings --format=agent` and `pnpm typecheck`.
 - Oxfmt owns formatting, including import and Tailwind class order. Do not hand-format or run Prettier.
 
+## Tailwind classes
+
+Oxlint checks classes with `@shadcn/lint`. This site does not use shadcn/ui; the rules apply to its own theme and components.
+
+- Use the theme in `src/styles.css`. When a value outside it repeats, name it there; when the design needs it only once, allow that exact class in `.oxlintrc.json`. Bracket values are fine for layout, such as widths and margins.
+- From outside, pass a component in `src/components/ui` only layout classes. If its look must differ, give it a prop.
+- Write classes as complete strings, so Tailwind and the linter can read them.
+
 ## UI components
 
 - Before using ui-sdk (`@ui-sdk/react`, `@ui-sdk/core`), follow the `ui-sdk` skill if it is installed, and read `node_modules/@ui-sdk/react/docs/llms.txt`.

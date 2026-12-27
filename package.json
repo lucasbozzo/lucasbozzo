@@ -41,6 +41,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@inlang/paraglide-js": "^3.2.2",
     "@rolldown/plugin-babel": "^0.2.3",
+    "@shadcn/lint": "^0.2.5",
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/intent": "0.5.7",
     "@types/node": "^26.6.12",
