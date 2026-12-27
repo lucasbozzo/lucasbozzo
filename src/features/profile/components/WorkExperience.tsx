@@ -13,13 +13,13 @@ export function WorkExperience() {
             key={`${company}-${start}`}
             className="group flex items-baseline justify-between gap-4 py-1.5"
           >
-            <span className="transition-[color] duration-150 ease-[ease] group-hover:text-ink">
-              <span className="text-ink transition-[color] duration-150 ease-[ease] group-hover:text-on-accent">
+            <span className="transition-colors duration-150 ease-standard group-hover:text-ink">
+              <span className="text-ink transition-colors duration-150 ease-standard group-hover:text-on-accent">
                 {role()}
               </span>
               , {company}
             </span>
-            <span className="text-sm whitespace-nowrap tabular-nums transition-[color] duration-150 ease-[ease] group-hover:text-on-accent">
+            <span className="text-sm whitespace-nowrap tabular-nums transition-colors duration-150 ease-standard group-hover:text-on-accent">
               {getYear(start)}–{end ? getYear(end) : m.work_present()}
             </span>
           </li>

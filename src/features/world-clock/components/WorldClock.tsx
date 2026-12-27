@@ -45,19 +45,19 @@ function PlaceRow({ place, now }: { place: Place; now: number }) {
 
   return (
     <li className="group col-span-3 grid grid-cols-subgrid py-0.5">
-      <span className="pr-6 transition-[color] duration-150 ease-[ease] group-hover:text-ink">
+      <span className="pr-6 transition-colors duration-150 ease-standard group-hover:text-ink">
         {city}, {countryNames.of(countryCode)}
       </span>
       <time
         dateTime={new Date(now).toISOString()}
         suppressHydrationWarning
-        className="pr-2 text-right font-mono whitespace-nowrap transition-[color] duration-150 ease-[ease] group-hover:text-on-accent"
+        className="pr-2 text-right font-mono whitespace-nowrap transition-colors duration-150 ease-standard group-hover:text-on-accent"
       >
         {timeFormat.format(now)}
       </time>
       <span
         suppressHydrationWarning
-        className="font-mono transition-[color] duration-150 ease-[ease] group-hover:text-ink"
+        className="font-mono transition-colors duration-150 ease-standard group-hover:text-ink"
       >
         {getTimeZoneCode(timeZone, countryCode, now)}
       </span>

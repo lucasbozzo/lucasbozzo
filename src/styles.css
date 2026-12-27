@@ -30,6 +30,9 @@
      Letter spacing follows Inter's own recommendation: tighter as text gets larger. */
   --text-*: initial;
 
+  /* Keyboard hints only. */
+  --text-2xs: 0.625rem;
+
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
   --text-xs--letter-spacing: 0em;
@@ -90,6 +93,12 @@
   --container-page: 51ch;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* For fades and color changes on hover. */
+  --ease-standard: ease;
+
+  /* `transition-control` leaves out the outline, so the focus ring appears at once. */
+  --transition-property-control: color, background-color;
+  --transition-property-popup: opacity, scale;
 }
 
 /* A faint line under the text. On hover a strong line draws over it from the left, then leaves

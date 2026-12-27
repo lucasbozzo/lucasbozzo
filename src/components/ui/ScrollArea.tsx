@@ -23,8 +23,8 @@ export function ScrollArea({ className, children, ...viewportProps }: ScrollArea
       <ScrollAreaViewport {...viewportProps} className="size-full [&[tabindex='-1']]:outline-none">
         <ScrollAreaContent>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
-      <ScrollAreaScrollbar className="group/scrollbar w-3 px-0.75 opacity-0 transition-opacity duration-150 ease-[ease] data-visible:opacity-100 print:hidden">
-        <ScrollAreaThumb className="w-full rounded-full bg-ink-faint transition-colors duration-150 ease-[ease] group-hover/scrollbar:bg-ink-muted data-dragging:bg-ink-muted" />
+      <ScrollAreaScrollbar className="group/scrollbar w-3 px-0.75 opacity-0 transition-opacity duration-150 ease-standard data-visible:opacity-100 print:hidden">
+        <ScrollAreaThumb className="w-full rounded-full bg-ink-faint transition-colors duration-150 ease-standard group-hover/scrollbar:bg-ink-muted data-dragging:bg-ink-muted" />
       </ScrollAreaScrollbar>
     </ScrollAreaRoot>
   )
