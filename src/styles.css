@@ -210,11 +210,12 @@
 
 /* A very dim light at the end of the page where the next sweep comes from: dusk above the light
    page, dawn below the dark one. Its curve is the sweep's horizon. It scrolls with the page. */
-body {
+.halo {
   position: relative;
+  isolation: isolate;
 }
 
-body::before {
+.halo::before {
   --halo-dusk: light-dark(rgb(255 150 78 / 9%), transparent);
   --halo-dusk-soft: light-dark(rgb(255 170 116 / 3.5%), transparent);
   --halo-dawn: light-dark(transparent, rgb(84 108 190 / 13%));

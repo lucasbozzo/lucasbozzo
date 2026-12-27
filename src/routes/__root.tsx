@@ -3,7 +3,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-import { Footer } from '#/components/Footer'
+import { PageLayout } from '#/components/PageLayout'
 import { SITE_NAME } from '#/lib/site'
 import { themeScript } from '#/lib/theme'
 import { getLocale } from '#/paraglide/runtime'
@@ -64,13 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="mx-auto box-content flex min-h-dvh max-w-page flex-col px-8">
-          <header className="pt-8">
-            <h1 className="font-medium">Lucas Bozzo</h1>
-          </header>
-          {children}
-          <Footer />
-        </div>
+        <PageLayout>{children}</PageLayout>
         <TanStackDevtools
           config={{
             triggerHidden: true,
