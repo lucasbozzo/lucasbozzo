@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getIntroduction } from '#/lib/introduction'
-import { SITE_NAME, getLocalizedUrl } from '#/lib/site'
+import { getIntroduction } from '#/features/profile/utils/introduction'
+import { SITE_NAME, getLocalizedUrl } from '#/utils/site'
 
 /** @see https://llmstxt.org */
 function getLlmsText() {

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getFileUrl } from '#/lib/site'
+import { getFileUrl } from '#/utils/site'
 
 function getRobotsText() {
   return `User-agent: *

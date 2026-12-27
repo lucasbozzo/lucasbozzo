@@ -3,10 +3,11 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-import { PageLayout } from '#/components/PageLayout'
-import { SITE_NAME } from '#/lib/site'
-import { themeScript } from '#/lib/theme'
+import { themeScript } from '#/features/theme/stores/theme'
 import { getLocale } from '#/paraglide/runtime'
+import { SITE_NAME } from '#/utils/site'
+
+import { PageLayout } from './-layout/PageLayout'
 
 import appCss from '../styles.css?url'
 

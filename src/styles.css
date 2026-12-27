@@ -132,7 +132,7 @@
     color-scheme: light dark;
   }
 
-  /* Set by src/lib/theme.ts. Keep these as CSS rules: the build compiles light-dark(),
+  /* Set by src/features/theme/stores/theme.ts. Keep these as CSS rules: the build compiles light-dark(),
      so an inline color-scheme style would have no effect in production. */
   html[data-theme='light'] {
     /* `only` stops Safari's Adaptive Dark Mode from darkening the page on a dark device. */
@@ -182,7 +182,7 @@
   }
 }
 
-/* Dusk: how the page changes theme. Started by src/lib/dusk.ts.
+/* Dusk: how the page changes theme. Started by src/features/theme/lib/dusk.ts.
 
    The new page lies on top, clipped to a circle larger than the window. The edge of the circle is
    the horizon. It moves in until it covers the old page: down at sunset, up at sunrise. */

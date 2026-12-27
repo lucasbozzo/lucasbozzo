@@ -1,17 +1,18 @@
 import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Bio } from '#/components/Bio'
-import { Courses } from '#/components/Courses'
-import { Goals } from '#/components/Goals'
-import { NowListening } from '#/components/NowListening'
-import { Socials } from '#/components/Socials'
-import { WorkExperience } from '#/components/WorkExperience'
-import { WorldClock } from '#/components/WorldClock'
-import { getHomeLinks, getHomeMeta } from '#/lib/home-metadata'
-import { loadListening } from '#/lib/listening'
-import { getProfilePageData } from '#/lib/structured-data'
+import { Courses } from '#/features/courses/components/Courses'
+import { Goals } from '#/features/goals/components/Goals'
+import { loadListening } from '#/features/listening/api/listening'
+import { NowListening } from '#/features/listening/components/NowListening'
+import { Bio } from '#/features/profile/components/Bio'
+import { Socials } from '#/features/profile/components/Socials'
+import { WorkExperience } from '#/features/profile/components/WorkExperience'
+import { WorldClock } from '#/features/world-clock/components/WorldClock'
 import { m } from '#/paraglide/messages'
+
+import { getHomeLinks, getHomeMeta } from './-home/home-metadata'
+import { getProfilePageData } from './-home/structured-data'
 
 export const Route = createFileRoute('/')({
   head: () => ({

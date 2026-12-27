@@ -11,5 +11,43 @@
     "browser": true,
     "node": true
   },
-  "ignorePatterns": ["src/routeTree.gen.ts", "src/paraglide/**"]
+  "ignorePatterns": ["src/routeTree.gen.ts", "src/paraglide/**"],
+  "overrides": [
+    {
+      "files": ["src/{components,hooks,lib,types,utils}/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "(^|/)(features|routes)/",
+                "message": "Shared code cannot import features or routes."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "(^|/)routes/",
+                "message": "Features cannot import routes."
+              },
+              {
+                "regex": "^[#@]/features/|^\\.\\./\\.\\./",
+                "message": "Features cannot import each other. Compose them in a route, and import a feature's own files by relative path."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

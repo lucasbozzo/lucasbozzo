@@ -9,7 +9,7 @@ import {
 } from '@ui-sdk/react/select'
 import { Check, ChevronDown, type LucideIcon } from 'lucide-react'
 
-import { Tooltip, type TooltipHint } from '#/components/ui/Tooltip'
+import { Tooltip, type TooltipHint } from './Tooltip'
 
 export type SelectOption<Value extends string> = {
   value: Value

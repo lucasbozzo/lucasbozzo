@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getHomeMarkdown } from '#/lib/home-markdown'
-import { getLocalizedUrl } from '#/lib/site'
 import { getLocale } from '#/paraglide/runtime'
+import { getLocalizedUrl } from '#/utils/site'
+
+import { getHomeMarkdown } from './-home/home-markdown'
 
 /** The canonical link tells search engines to list the page itself, not this copy. */
 export const Route = createFileRoute('/index.md')({
