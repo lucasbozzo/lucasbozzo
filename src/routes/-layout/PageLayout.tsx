@@ -27,7 +27,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
           <header className="pt-8">
             <h1 className="font-medium">Lucas Bozzo</h1>
           </header>
-          {children}
+          <main>{children}</main>
           <Footer />
         </div>
       </div>
