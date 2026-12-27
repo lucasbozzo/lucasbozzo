@@ -3,6 +3,26 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/geist-mono';
 
+/* Stand in for Inter while it loads. Stretched to Inter's proportions, so lines wrap the same and the
+   text does not jump when Inter arrives. Android has no Arial. The numbers come from Capsize. */
+@font-face {
+  font-family: 'Inter Fallback Arial';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+  size-adjust: 107.1194%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  src: local('Roboto Regular'), local('Roboto-Regular'), local('Roboto');
+  ascent-override: 90.2384%;
+  descent-override: 22.4686%;
+  line-gap-override: 0%;
+  size-adjust: 107.3546%;
+}
+
 /* `dark:` follows the chosen theme, or the system when none is chosen. */
 @custom-variant dark {
   &:where([data-theme='dark'], [data-theme='dark'] *) {
@@ -17,7 +37,9 @@
 }
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Inter Variable', 'Inter Fallback Arial', 'Inter Fallback Roboto', ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   /* Only the weights below exist. Prefer color over weight for hierarchy. */
@@ -88,9 +110,9 @@
   --color-accent-line: light-dark(#efdfc8, #392f4d);
   --color-on-accent: light-dark(#9a5b16, #b79ff0);
 
-  /* Width of the text, without padding. `ch` is the width of "0", which is wide in Inter, so 51ch
-     fits about 70 characters per line. The comfortable range for reading is 50-75. */
-  --container-page: 51ch;
+  /* Width of the text, without padding. It fits about 70 characters per line; the comfortable range
+     for reading is 50-75. Not in `ch`, which changes when Inter loads and would move the page. */
+  --container-page: 28.15rem;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* For fades and color changes on hover. */
