@@ -354,7 +354,7 @@ body::before {
   }
 
   :root:has(.dusk-glow)::view-transition-new(root) {
-    animation: dusk-fade 200ms ease;
+    animation: dusk-fade 200ms ease both;
   }
 }
 
