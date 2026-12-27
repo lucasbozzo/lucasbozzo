@@ -238,6 +238,18 @@ body::before {
       var(--halo-dawn-soft) calc(100% + var(--dusk-reach) * 0.4),
       transparent calc(100% + var(--dusk-reach))
     );
+
+  /* Phones fill the space behind their bars with the flat page color. The light fades out before
+     the ends of the page, so it never stops at a hard line there. */
+  @media (pointer: coarse) {
+    --halo-fade: calc(var(--dusk-reach) * 0.6);
+
+    mask-image: linear-gradient(
+      transparent,
+      black var(--halo-fade) calc(100% - var(--halo-fade)),
+      transparent
+    );
+  }
 }
 
 .dusk-glow {
