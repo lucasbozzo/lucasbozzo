@@ -15,13 +15,17 @@ This project only supports pnpm. The pnpm and Node.js versions are pinned under 
 
 ## Tooling
 
-| Command          | What it does                                            |
-| ---------------- | ------------------------------------------------------- |
-| `pnpm lint`      | Lint with oxlint (`pnpm lint:fix` applies fixes)        |
-| `pnpm format`    | Format with oxfmt, sorting imports and Tailwind classes |
-| `pnpm typecheck` | Type-check with TypeScript                              |
-| `pnpm build`     | Build for production                                    |
-| `pnpm commit`    | Write a Conventional Commit with commitizen             |
+| Command                | What it does                                            |
+| ---------------------- | ------------------------------------------------------- |
+| `pnpm lint`            | Lint with oxlint (`pnpm lint:fix` applies fixes)        |
+| `pnpm format`          | Format with oxfmt, sorting imports and Tailwind classes |
+| `pnpm typecheck`       | Type-check with TypeScript                              |
+| `pnpm build`           | Build for production                                    |
+| `pnpm test`            | Check the build for search engines and AI agents        |
+| `pnpm test:lighthouse` | Score the build with Lighthouse                         |
+| `pnpm commit`          | Write a Conventional Commit with commitizen             |
+
+Both tests run against the last `pnpm build`. Lighthouse needs Chrome; set `CHROME_PATH` if it is not in the usual place. Low accessibility, best practices or SEO scores fail the check, and a low performance score only warns, because timings vary on shared machines.
 
 Lefthook lints and formats staged files on commit, and checks the message with commitlint.
 
@@ -33,7 +37,7 @@ The text is in `messages/`, one file per language. [Paraglide](https://inlang.co
 
 GitHub Actions deploys the site to Cloudflare Workers ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):
 
-- Pull requests run lint, format check, build, typecheck and a deploy dry run. They never receive secrets.
+- Pull requests run lint, format check, build, typecheck, both tests and a deploy dry run. They never receive secrets.
 - Pushes to `main` run the same checks, then deploy the build that passed them.
 
 ### First deploy
