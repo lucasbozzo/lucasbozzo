@@ -1,13 +1,12 @@
 import { cloudflare } from '@cloudflare/vite-plugin'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
+import { portlessUrl } from '@lucasbozzo/vite-plugin-portless'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { devtools } from '@tanstack/devtools-vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-
-import { portlessUrl } from './vite/portless-url.ts'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
