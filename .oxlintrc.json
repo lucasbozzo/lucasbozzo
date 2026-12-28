@@ -3,6 +3,14 @@
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
   "jsPlugins": ["@shadcn/lint"],
   "settings": {
+    "jsx-a11y": {
+      "components": {
+        "DrawerClose": "button",
+        "DrawerTrigger": "button",
+        "HoverCardTrigger": "span",
+        "SelectTrigger": "button"
+      }
+    },
     "shadcn": {
       "ui": "#/components/ui"
     }
@@ -11,6 +19,7 @@
     "correctness": "error"
   },
   "rules": {
+    "jsx-a11y/prefer-tag-over-role": "error",
     "react/rules-of-hooks": "error",
     "shadcn/no-arbitrary-values": ["error", { "allow": ["layout", "pt-[11dvh]"] }],
     "shadcn/no-inline-styles": "error",
