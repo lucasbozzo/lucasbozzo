@@ -4,7 +4,9 @@ import { m } from '#/paraglide/messages'
 import { getYear } from '#/utils/month'
 
 import { jobs, type Job } from '../data/jobs'
-import { JobDetails, JobTitle } from './JobDetails'
+import { JobCard } from './JobCard'
+import { JobSheet } from './JobSheet'
+import { JobTitle } from './JobTitle'
 
 export function WorkExperience() {
   return (
@@ -14,7 +16,8 @@ export function WorkExperience() {
           <JobItem key={`${job.company}-${job.start}`} job={job} />
         ))}
       </ul>
-      <JobDetails />
+      <JobCard />
+      <JobSheet />
     </Section>
   )
 }

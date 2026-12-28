@@ -88,6 +88,8 @@
 
   --color-canvas: light-dark(#fafafa, #121212);
   --color-surface: light-dark(#fff, #1c1c1c);
+  /* Dims the page behind a sheet. */
+  --color-backdrop: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 55%));
   --color-sunken: light-dark(#f2f2f2, #1c1c1c);
 
   --color-ink: light-dark(rgb(0 0 0 / 92%), rgb(255 255 255 / 93%));
@@ -113,6 +115,10 @@
   /* Width of the text, without padding. It fits about 70 characters per line; the comfortable range
      for reading is 50-75. Not in `ch`, which changes when Inter loads and would move the page. */
   --container-page: 28.15rem;
+
+  /* A copy of the sheet below itself, to cover the gap when it is dragged up too far. An element there
+     would add to the height that the sheet scrolls, and the page behind it would not dim. */
+  --shadow-sheet: 0 6rem 0 var(--color-surface);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* For fades and color changes on hover. */
