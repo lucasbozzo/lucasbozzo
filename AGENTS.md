@@ -81,7 +81,32 @@ Import a feature's own files by relative path and everything else through `#/`. 
 
 ## Comments
 
-- JSDoc is the only comment allowed in TypeScript. Write it on the function, type, constant or property it describes. Put the reason behind surprising code there too; when a line needs its own explanation, extract it into a named function and document that.
+JSDoc is the only comment in TypeScript, and it documents a declaration's **contract**: what someone needs to use it without opening it. Editors show it wherever the name is used.
+
+- Write it directly above a function, type, property or module-level variable.
+- Document a declaration when its contract holds more than its name and types: units, formats, limits, side effects, what an empty result means, how it fails, when to leave a prop out. When the name and types say it all, they are the documentation.
+- Put the reason behind surprising code into the code: a clearer name, a named constant, or a small function whose contract states it. Inside a function body, the names do the explaining.
+
+For example, the invisible character before a link's arrow became a constant in `Link.tsx`:
+
+```ts
+/** Keeps what follows it on the same line as the word before it. */
+const WORD_JOINER = '\u2060'
+```
+
+### Writing JSDoc
+
+- Open with one sentence that makes sense alone in an editor hover. Functions, hooks and components start with a verb ("Reads…", "Shows…"), booleans with "Whether", and other values and types with a noun phrase.
+- Document a prop on its own line in the props type, where the hover finds it from JSX. The component's JSDoc says what the component is for.
+- Document what a hook returns on the members of its return type or of the returned object, where it reaches the caller.
+- Leave types to TypeScript, and add a tag only for what the summary cannot carry:
+  - `@param name - …` and `@returns`: a constraint or meaning that the signature does not show.
+  - `@default`: the default of an optional prop in `src/components/ui`.
+  - `@throws`: an error that the caller should handle.
+  - `@deprecated`: what to use instead.
+  - `{@link name}` for related code, and `@see` with a URL for a specification or source.
+
+When a change alters behaviour, search for comments that describe the old behaviour, also in other files, and update them in the same change.
 
 ## State
 
@@ -100,7 +125,7 @@ Shape and updates:
 - Update state in the event handler that caused the change. Effects are for synchronizing with something outside React.
 - To reset a component's state when its subject changes, give it a `key`.
 - To avoid passing props through many layers, pass JSX as `children` first, then use a context placed close to its consumers. Ask before adding a state or data-fetching library.
-- When the server and browser render different values, React keeps the server's text under `suppressHydrationWarning`. Replace the element after hydration with a `key` from `useHydrated()`, as `WorldClock.tsx` does.
+- When the server and browser render different values, React keeps the server's text under `suppressHydrationWarning`. Replace the element after hydration with a `key` from `useHydrationKey()`, as `WorldClock.tsx` does.
 
 ## Dev server
 

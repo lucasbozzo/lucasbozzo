@@ -27,7 +27,7 @@ function createLoginUrl(clientId: string, state: string) {
   return url.href
 }
 
-/** Waits for Spotify to send the browser back with a code. */
+/** Waits for Spotify to send the browser back with a code. Rejects when access is not approved. */
 function waitForCode(state: string) {
   return new Promise<string>((resolve, reject) => {
     const server = createServer((request, response) => {
@@ -59,7 +59,7 @@ async function requestTokens(authorization: string, body: Record<string, string>
   return (await response.json()) as Tokens
 }
 
-/** Writes the token to the file and never to the screen. */
+/** Writes the token to `.env` and never to the screen. */
 async function saveRefreshToken(token: string) {
   const name = 'SPOTIFY_REFRESH_TOKEN'
   const lines = (await readFile(ENV_FILE, 'utf8')).trimEnd().split('\n')
@@ -68,8 +68,8 @@ async function saveRefreshToken(token: string) {
 }
 
 /**
- * The site cannot save a new refresh token, so it needs one that keeps working after use. Spotify
- * does not promise that for every app, so this uses the token once to find out.
+ * Uses the token once, and warns when Spotify replaces it with a new one. The site cannot save a
+ * new token, so it needs one that keeps working after use.
  */
 async function checkReuse(authorization: string, refreshToken: string) {
   const { refresh_token } = await requestTokens(authorization, {

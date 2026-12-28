@@ -2,6 +2,12 @@ import { createLink } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
 import type { ComponentProps } from 'react'
 
+/** Keeps what follows it on the same line as the word before it. */
+const WORD_JOINER = '\u2060'
+
+/** The icon without its empty edges, so underlines and focus outlines end at the arrow. */
+const ARROW_VIEW_BOX = '6 6 12 12'
+
 /** Links to a page of this site. `to` only accepts existing routes. */
 export const Link = createLink(Anchor)
 
@@ -26,17 +32,14 @@ function Anchor({ className = '', children, ...props }: ComponentProps<'a'>) {
   )
 }
 
-/**
- * The word joiner (U+2060) attaches the arrow to the last word, so it never wraps to a line alone.
- * The view box crops the icon's empty edges, so the underline and focus outline end at the arrow.
- */
+/** Shows an arrow that never wraps to a line without the word before it. */
 function ExternalArrow() {
   return (
     <span className="whitespace-nowrap">
-      {'\u2060'}
+      {WORD_JOINER}
       <ArrowUpRight
         aria-hidden
-        viewBox="6 6 12 12"
+        viewBox={ARROW_VIEW_BOX}
         className="ml-[0.25em] inline size-[0.5em] align-[0.125em]"
       />
     </span>

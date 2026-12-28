@@ -1,9 +1,8 @@
-import { useHydrated } from '@tanstack/react-router'
-
 import { m } from '#/paraglide/messages'
 import { getLocale } from '#/paraglide/runtime'
 
 import { useCurrentSecond } from '../hooks/use-current-second'
+import { useHydrationKey } from '../hooks/use-hydration-key'
 import { getTimeZoneCode } from '../utils/time-zone'
 
 export type Place = {
@@ -14,19 +13,14 @@ export type Place = {
   timeZone: string
 }
 
-/**
- * Lists places with their current time.
- *
- * React keeps the server's outdated text while hydrating, so the list's `key` changes right after
- * to replace it.
- */
+/** Lists places with their current time. */
 export function WorldClock({ places }: { places: readonly Place[] }) {
   const now = useCurrentSecond()
-  const isHydrated = useHydrated()
+  const hydrationKey = useHydrationKey()
 
   return (
     <ul
-      key={isHydrated ? 'browser' : 'server'}
+      key={hydrationKey}
       aria-label={m.world_clock_label()}
       className="grid w-fit grid-cols-[auto_auto_auto] text-xs"
     >

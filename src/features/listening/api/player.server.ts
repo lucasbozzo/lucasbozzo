@@ -23,19 +23,19 @@ type Episode = {
 
 type Playback = {
   is_playing: boolean
-  /** Missing during adverts. */
+  /** `null` during adverts. */
   item: Track | Episode | null
   device?: { is_private_session?: boolean }
 }
 
 type History = { items: { track: Track }[] }
 
-/** What is playing now, or else the last song that Spotify has on record. */
+/** Fetches what is playing now, or else the last song that Spotify has on record. */
 export async function fetchListening(credentials: Credentials): Promise<Listening | undefined> {
   return (await fetchPlaying(credentials)) ?? (await fetchLastPlayed(credentials))
 }
 
-/** Nothing when playback is paused, or private and so nobody else's business. */
+/** Fetches what is playing. Resolves to `undefined` when playback is paused or private. */
 async function fetchPlaying(credentials: Credentials) {
   const playback = await readPlayer<Playback>('?additional_types=episode', credentials)
   if (!playback?.is_playing || playback.device?.is_private_session) return
@@ -43,13 +43,16 @@ async function fetchPlaying(credentials: Credentials) {
   return describe(playback.item, true)
 }
 
-/** Spotify keeps songs here, not podcasts. */
+/** Fetches the last song played. Podcasts are not in this history. */
 async function fetchLastPlayed(credentials: Credentials) {
   const history = await readPlayer<History>('/recently-played?limit=1', credentials)
   return describe(history?.items[0]?.track, false)
 }
 
-/** Spotify requires a link next to its titles, so anything without one is left out. */
+/**
+ * Turns an item into what the page shows. Returns `undefined` for one without a link, which Spotify
+ * requires next to its titles.
+ */
 function describe(
   item: Track | Episode | null | undefined,
   isPlaying: boolean,
@@ -66,13 +69,19 @@ function getAuthor(item: Track | Episode) {
     : item.artists.map((artist) => artist.name).join(', ')
 }
 
-/** Spotify answers 204, without a body, when no device is active. */
+/**
+ * Reads from the player. Resolves to `undefined` for a 204, which has no body and means that no
+ * device is active.
+ */
 async function readPlayer<Body>(path: string, credentials: Credentials) {
   const response = await requestPlayer(path, credentials)
   return response.status === 204 ? undefined : ((await response.json()) as Body)
 }
 
-/** Tries once more with a new access token if Spotify rejects the current one. */
+/**
+ * Sends a request to the player, and once more with a new access token if Spotify rejects the
+ * current one.
+ */
 async function requestPlayer(path: string, credentials: Credentials) {
   const accessToken = await getAccessToken(credentials)
   try {

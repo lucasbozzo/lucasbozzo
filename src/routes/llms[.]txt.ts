@@ -3,7 +3,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getIntroduction } from '#/features/profile/utils/introduction'
 import { SITE_NAME, getLocalizedUrl } from '#/utils/site'
 
-/** @see https://llmstxt.org */
+/**
+ * Writes the guide to this site for AI agents.
+ * @see https://llmstxt.org
+ */
 function getLlmsText() {
   return `# ${SITE_NAME}
 

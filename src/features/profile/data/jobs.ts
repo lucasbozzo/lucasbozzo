@@ -1,7 +1,7 @@
 import { m } from '#/paraglide/messages'
 import type { Month } from '#/utils/month'
 
-/** What a job's card says. */
+/** What a visitor sees about a job after hovering, focusing or tapping its title. */
 export type JobSummary = {
   /** The job in one line. */
   headline: () => string
@@ -19,7 +19,7 @@ export type Job = {
   start: Month
   /** The last month worked. Leave it out for a current job. */
   end?: Month
-  /** Shown in a card on the page. Leave it out and the title opens no card. */
+  /** Details that open from the title. Leave it out and the title is plain text. */
   summary?: JobSummary
   /** Achievements for the CV. */
   highlights: (() => string)[]
@@ -27,7 +27,7 @@ export type Job = {
 
 const landytech = { company: 'Landytech', companyUrl: 'https://www.landytech.com' }
 
-/** Newest first. */
+/** All jobs, newest first. */
 export const jobs: Job[] = [
   {
     role: m.job_landytech_staff_role,

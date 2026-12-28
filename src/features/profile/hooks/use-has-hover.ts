@@ -8,7 +8,10 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener('change', onChange)
 }
 
-/** Whether the main pointer can hover. Fingers cannot. The server cannot know, so it assumes yes. */
+/**
+ * Whether the main pointer can hover, which fingers cannot. Always true on the server, which cannot
+ * know.
+ */
 export function useHasHover() {
   return useSyncExternalStore(
     subscribe,

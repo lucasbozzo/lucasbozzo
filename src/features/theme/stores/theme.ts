@@ -6,8 +6,8 @@ export type Theme = (typeof themes)[number]
 const STORAGE_KEY = 'theme'
 
 /**
- * Runs in <head> before the first paint, so a saved theme never flashes.
- * No `data-theme` attribute means "system", which CSS handles without JavaScript.
+ * Script for `<head>` that applies a saved theme before the first paint, so it never flashes.
+ * Without a `data-theme` attribute the theme is "system", which CSS handles without JavaScript.
  */
 export const themeScript = `try{const t=localStorage.getItem('${STORAGE_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}`
 
@@ -20,7 +20,7 @@ function parseTheme(value: string | null | undefined): Theme {
   return value === 'light' || value === 'dark' ? value : 'system'
 }
 
-/** The theme on the page now. */
+/** Reads the theme on the page now. */
 export function getTheme(): Theme {
   return parseTheme(document.documentElement.dataset.theme)
 }
@@ -44,8 +44,8 @@ function setTheme(theme: Theme) {
 }
 
 /**
- * The one way to change the theme, whatever asked for it. When the page will look different, the
- * change comes with a sunset or a sunrise.
+ * Changes the theme, with a sunset or a sunrise when the page will look different. Every change of
+ * theme by the visitor goes through here.
  */
 export function changeTheme(theme: Theme) {
   const isSameLook = isDark(theme) === isDark(nextTheme ?? getTheme())
@@ -67,12 +67,15 @@ function isDark(theme: Theme) {
   return theme === 'dark'
 }
 
-/** Keeps other open tabs in step. `key` is null when storage is cleared. */
+/** Follows a change of theme in another tab. `key` is null when storage is cleared. */
 function handleStorage(event: StorageEvent) {
   if (event.key === STORAGE_KEY || event.key === null) applyTheme(parseTheme(event.newValue))
 }
 
-/** Calls the listener after every change of theme, also one made in another tab. */
+/**
+ * Calls the listener after every change of theme, also one made in another tab. Returns a function
+ * that stops it.
+ */
 export function subscribeToTheme(listener: () => void) {
   if (listeners.size === 0) window.addEventListener('storage', handleStorage)
   listeners.add(listener)

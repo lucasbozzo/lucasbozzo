@@ -3,7 +3,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import { locales } from '#/paraglide/runtime'
 import { getLocalizedUrl } from '#/utils/site'
 
-/** The home page in each language. The pages themselves link to their translations. */
+/**
+ * Writes a sitemap of the home page in each language. The pages themselves link to their
+ * translations.
+ */
 function getSitemap() {
   const entries = locales.map((locale) => `  <url><loc>${getLocalizedUrl('/', locale)}</loc></url>`)
 

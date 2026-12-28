@@ -1,6 +1,9 @@
 import type { JobSummary } from '../data/jobs'
 
-/** What follows the headline of a job's summary. Its line spans a container with a padding of 4. */
+/**
+ * Shows what follows the headline of a job's summary. Its line spans a container with a padding of
+ * 4.
+ */
 export function JobSummaryBody({ points, tools }: JobSummary) {
   return (
     <>

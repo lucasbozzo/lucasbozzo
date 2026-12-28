@@ -4,7 +4,10 @@ import { after, before, test } from 'node:test'
 import { findElements, findStructuredData } from './html.ts'
 import { previewSite } from './preview-site.ts'
 
-/** Written out rather than imported from the site, so a wrong domain or path there is noticed. */
+/**
+ * The production origin. Written out rather than imported from the site, so a wrong domain or path
+ * there is noticed.
+ */
 const SITE_ORIGIN = 'https://lucasbozzo.com'
 
 const pages = [

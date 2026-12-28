@@ -8,7 +8,7 @@ import {
 import type { ComponentProps } from 'react'
 
 type ScrollAreaProps = Omit<ComponentProps<typeof ScrollAreaViewport>, 'className' | 'children'> & {
-  /** Sizes the area. It scrolls when its content is taller. */
+  /** Size of the area. It scrolls when its content is taller. */
   className?: string
   children: ComponentProps<'div'>['children']
 }

@@ -9,9 +9,8 @@ import { useFreshLoaderData } from '../hooks/use-fresh-loader-data'
 import { SpotifyIcon } from './SpotifyIcon'
 
 /**
- * Shows what Lucas is listening to on Spotify, or listened to last. The page does not wait for the
- * answer: an empty line holds the place. Later answers are deferred, so the current line stays until
- * the next one is ready.
+ * Shows what Lucas is listening to on Spotify, or listened to last. An empty line holds the place
+ * until the first answer, and each answer stays until the next one is ready.
  */
 export function NowListening({ listening }: { listening: Promise<Listening | undefined> }) {
   useFreshLoaderData()

@@ -3,7 +3,10 @@ import { useEffect } from 'react'
 
 const MINUTE = 60_000
 
-/** Runs `refresh` every minute while the tab is in front, and when the visitor comes back to it. */
+/**
+ * Runs `refresh` every minute while the tab is in front, and when the visitor comes back to it.
+ * Returns a function that stops it.
+ */
 function refreshWhileVisible(refresh: () => void) {
   let timer: ReturnType<typeof setInterval>
 

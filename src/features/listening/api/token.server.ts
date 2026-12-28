@@ -12,7 +12,7 @@ export type Credentials = {
 
 let accessToken: { value: string; expiresAt: number } | undefined
 
-/** The Worker's secrets, or nothing until all of them are set. */
+/** Reads the Worker's secrets. Returns `undefined` until all of them are set. */
 export function getCredentials(): Credentials | undefined {
   const {
     SPOTIFY_CLIENT_ID: clientId,
@@ -23,7 +23,7 @@ export function getCredentials(): Credentials | undefined {
   if (clientId && clientSecret && refreshToken) return { clientId, clientSecret, refreshToken }
 }
 
-/** Reuses the access token until a minute before it expires, which is an hour after it was made. */
+/** Gets an access token. Reuses the current one until a minute before it expires. */
 export async function getAccessToken(credentials: Credentials) {
   if (accessToken && Date.now() < accessToken.expiresAt) return accessToken.value
 
@@ -32,7 +32,7 @@ export async function getAccessToken(credentials: Credentials) {
   return access_token
 }
 
-/** For when Spotify stops accepting the token early. */
+/** Makes the next request get a new token, for when Spotify rejects the current one early. */
 export function forgetAccessToken() {
   accessToken = undefined
 }
@@ -54,7 +54,10 @@ function isRefusal(error: unknown): error is SpotifyError {
   return error instanceof SpotifyError && (error.status === 400 || error.status === 401)
 }
 
-/** Only new secrets help, so there is no point in asking again soon. */
+/**
+ * Creates the error for refused credentials. It asks for an hour's pause, because only new secrets
+ * help.
+ */
 function createRefusalError(status: number) {
   return new SpotifyError(
     'Spotify refused the stored credentials. Refresh tokens last 6 months: run scripts/spotify-login.ts for a new one.',

@@ -13,8 +13,8 @@ import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
   /**
-   * Other redirect strategies are possible.
-   * @see https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide#offline-redirect
+   * Keeps the language of the document right when the browser changes page.
+   * @see https://github.com/TanStack/router/tree/main/examples/react/i18n-paraglide
    */
   beforeLoad: async () => {
     if (typeof document !== 'undefined') {
