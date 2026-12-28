@@ -246,6 +246,9 @@ importers:
       '@inlang/paraglide-js':
         specifier: ^3.2.2
         version: 3.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@lucasbozzo/vite-plugin-portless':
+        specifier: github:lucasbozzo/toolkit#vite-plugin-portless@0.1.0&path:/packages/vite-plugin-portless
+        version: https://codeload.github.com/lucasbozzo/toolkit/tar.gz/870b6b4ed07f9b27a5c072b51b4446cb060480b9#path:/packages/vite-plugin-portless(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@rolldown/plugin-babel':
         specifier: ^0.2.3
         version: 0.2.4(@babel/core@7.29.21(supports-color@10.2.2))(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1080,6 +1083,12 @@ packages:
 
   '@lix-js/sdk@0.20.1':
     resolution: {integrity: sha512-oscOFP8Cr1My6Wh2KVYC9+aJ1mHs+d7vnD+7PPJaA4L+Y1FR37Sm99SrFGfvUizaj/XtRi2GlDF2IOFt9iXMNQ==}
+
+  '@lucasbozzo/vite-plugin-portless@https://codeload.github.com/lucasbozzo/toolkit/tar.gz/870b6b4ed07f9b27a5c072b51b4446cb060480b9#path:/packages/vite-plugin-portless':
+    resolution: {gitHosted: true, integrity: sha512-qxZRgm9yTWig+K6IujHwU08ywgzrd/h3Zm8izcy0Lia9B28ZWnB2Y4PTvg9jhMKl5EBJFN94m02MUgGc7dzwCA==, path: /packages/vite-plugin-portless, tarball: https://codeload.github.com/lucasbozzo/toolkit/tar.gz/870b6b4ed07f9b27a5c072b51b4446cb060480b9}
+    version: 0.1.0
+    peerDependencies:
+      vite: ^8.0.0
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -5056,6 +5065,10 @@ snapshots:
       '@bytecodealliance/jco-transpile': 0.13.0
       binaryen: 130.0.0
       fflate: 0.8.4
+
+  '@lucasbozzo/vite-plugin-portless@https://codeload.github.com/lucasbozzo/toolkit/tar.gz/870b6b4ed07f9b27a5c072b51b4446cb060480b9#path:/packages/vite-plugin-portless(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:

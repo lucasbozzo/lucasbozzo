@@ -44,6 +44,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@inlang/paraglide-js": "^3.2.2",
+    "@lucasbozzo/vite-plugin-portless": "github:lucasbozzo/toolkit#vite-plugin-portless@0.1.0&path:/packages/vite-plugin-portless",
     "@rolldown/plugin-babel": "^0.2.3",
     "@shadcn/lint": "^0.2.5",
     "@tanstack/devtools-vite": "0.8.8",

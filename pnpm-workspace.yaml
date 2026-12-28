@@ -1,3 +1,4 @@
 allowBuilds:
   lefthook: true
   workerd: true
+  '@lucasbozzo/vite-plugin-portless@git+https://github.com/lucasbozzo/toolkit.git': true
