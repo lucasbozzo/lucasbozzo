@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Focuses a scroller when it appears, unless the visitor is already somewhere else. Browsers send
- * the arrow keys, Space and Page Down to the window until something inside a scroller has focus.
- * Where the window scrolls instead, as on phones, focus stays put: moving it could make a screen
- * reader lose its place for nothing.
+ * Focuses the scroller that gets the returned ref when it appears, so the arrow keys, Space and
+ * Page Down scroll it. Browsers send those to the window until something inside has focus.
+ *
+ * Does nothing when the visitor is already somewhere else, or when the window scrolls instead, as
+ * on phones: moving the focus could make a screen reader lose its place.
  */
 export function useInitialFocus<Element extends HTMLElement>() {
   const ref = useRef<Element>(null)

@@ -5,7 +5,10 @@ import { getLocalizedUrl } from '#/utils/site'
 
 import { getHomeMarkdown } from './-home/home-markdown'
 
-/** The canonical link tells search engines to list the page itself, not this copy. */
+/**
+ * The Markdown copy of the home page. Its canonical link tells search engines to list the page
+ * itself.
+ */
 export const Route = createFileRoute('/index.md')({
   server: {
     handlers: {

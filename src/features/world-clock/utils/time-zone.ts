@@ -1,7 +1,7 @@
 /**
- * The abbreviation in use at that moment, such as `CET` or `CEST`, or an offset if there is none.
- * Uses the place's own English locale, not the visitor's: Intl only abbreviates a zone for
- * regions that use it, and mostly in English.
+ * Returns the abbreviation in use at that moment, such as `CET` or `CEST`, or an offset if there is
+ * none. It is the one in the place's own English, whatever the visitor's language: Intl only
+ * abbreviates a zone for regions that use it, and mostly in English.
  */
 export function getTimeZoneCode(timeZone: string, countryCode: string, now: number) {
   const parts = new Intl.DateTimeFormat(`en-${countryCode}`, {
@@ -13,7 +13,7 @@ export function getTimeZoneCode(timeZone: string, countryCode: string, now: numb
   return normalizeCode(code ?? timeZone)
 }
 
-/** The Workers runtime writes GMT as an offset, unlike browsers. */
+/** Names GMT as browsers do. The Workers runtime writes it as an offset. */
 function normalizeCode(code: string) {
   return code === 'GMT+0' ? 'GMT' : code
 }

@@ -5,10 +5,14 @@ import { useGlide } from '../hooks/use-glide'
 import { jobCard } from '../lib/job-popups'
 import { JobSummaryBody } from './JobSummaryBody'
 
+const OPEN_DELAY = 300
+
+/** Long enough for the pointer to cross from one title to another. */
+const CLOSE_DELAY = 300
+
 /**
- * The card that every `JobTitle` opens on hover. Render it once. The first title takes a moment to
- * open it; while it is open, the next one gets it at once and the card glides over. It stays open
- * long enough for the pointer to cross from one title to another.
+ * Shows the summary of the job whose `JobTitle` has hover or keyboard focus. Render it once for all
+ * titles: while it is open, it glides from one to the next.
  *
  * It opens above the title, so it does not cover its own job or the ones still to read.
  */
@@ -16,7 +20,12 @@ export function JobCard() {
   const { ref, glide } = useGlide<HTMLDivElement>()
 
   return (
-    <HoverCard controller={jobCard} delay={300} closeDelay={300} onPayloadChange={glide}>
+    <HoverCard
+      controller={jobCard}
+      delay={OPEN_DELAY}
+      closeDelay={CLOSE_DELAY}
+      onPayloadChange={glide}
+    >
       <HoverCardContent<JobSummary>
         ref={ref}
         side="top"

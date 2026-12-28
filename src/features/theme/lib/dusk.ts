@@ -48,8 +48,9 @@ function startSweep(type: DuskType, applyChange: () => void) {
 }
 
 /**
- * The browser shows the new page live during the sweep. So a change to the old look has to wait
- * until the horizon is back at its start and nothing of the new page shows.
+ * Steers a running sweep towards the look that `applyChange` gives. A change to the old look waits
+ * until the horizon is back at its start, because the browser shows the new page live during the
+ * sweep.
  */
 function redirectSweep(sweep: Sweep, isReversed: boolean, applyChange: () => void) {
   sweep.isReversed = isReversed
@@ -61,12 +62,15 @@ function redirectSweep(sweep: Sweep, isReversed: boolean, applyChange: () => voi
   sweep.transition.ready.then(() => steer(sweep), ignoreSkippedTransition)
 }
 
-/** Keeps the horizon where it is. `reverse()` would jump to the other end from a standstill. */
+/** Sends the horizon back or onwards from where it is. `reverse()` could jump to the other end. */
 function steer({ isReversed }: Sweep) {
   for (const animation of getSweepAnimations()) animation.updatePlaybackRate(isReversed ? -1 : 1)
 }
 
-/** A sweep can still finish forwards just after it was told to turn around. That is not its end. */
+/**
+ * Applies the pending change once a reversed sweep is back at its start. Finishing forwards does
+ * not count: a sweep can still do so just after it was told to turn around.
+ */
 function applyChangeAtTheEnd(sweep: Sweep) {
   for (const animation of getSweepAnimations()) {
     animation.addEventListener('finish', () => {
@@ -83,7 +87,7 @@ function applyPendingChange(sweep: Sweep) {
 
 const sweepParts = ['::view-transition-new(root)', '::view-transition-group(dusk-glow)']
 
-/** The motion of the horizon and its light, without the fade of an open list. */
+/** Finds the motion of the horizon and its light, without the fade of an open list. */
 function getSweepAnimations() {
   return document.getAnimations().filter(({ effect }) => {
     const part = effect instanceof KeyframeEffect ? effect.pseudoElement : null
@@ -91,7 +95,7 @@ function getSweepAnimations() {
   })
 }
 
-/** The light along the horizon. It is an element so it can move above both themes. */
+/** Creates the light along the horizon, as an element so it can move above both themes. */
 function createGlow(type: DuskType) {
   const glow = document.createElement('div')
   glow.className = 'dusk-glow'
@@ -100,5 +104,7 @@ function createGlow(type: DuskType) {
   return glow
 }
 
-/** The browser skips the animation when the tab is hidden. The change itself still applies. */
+/**
+ * Ignores that the browser skips the animation when the tab is hidden. The change still applies.
+ */
 function ignoreSkippedTransition() {}

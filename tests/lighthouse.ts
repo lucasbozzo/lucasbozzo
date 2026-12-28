@@ -8,7 +8,10 @@ const paths = ['/', '/es/']
 /** The lowest scores that pass, out of 100. */
 const requiredScores = { accessibility: 95, 'best-practices': 95, seo: 95 }
 
-/** Below this, speed only gives a warning: timings on shared machines vary too much to fail on. */
+/**
+ * The score below which speed gives a warning. It never fails: timings on shared machines vary too
+ * much.
+ */
 const EXPECTED_PERFORMANCE = 90
 
 async function getScores(url: string, port: number) {
@@ -25,7 +28,10 @@ async function getScores(url: string, port: number) {
   )
 }
 
-/** Prints the scores. GitHub shows lines that start with `::error::` or `::warning::` on the run. */
+/**
+ * Prints the scores, and makes the run fail when a required one is too low. GitHub shows lines that
+ * start with `::error::` or `::warning::` on the run.
+ */
 function reportScores(path: string, scores: Record<string, number>) {
   console.log(path, scores)
 

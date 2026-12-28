@@ -1,9 +1,8 @@
 import type { Plugin } from 'vite'
 
 /**
- * Adds the portless URL to the list Vite prints when the dev server starts.
- * `portless run` passes it to the process as PORTLESS_URL; without it
- * (e.g. `PORTLESS=0 pnpm dev`) the output is left as is.
+ * Adds the portless URL to the list Vite prints when the dev server starts. Prints nothing extra
+ * without portless, as with `PORTLESS=0 pnpm dev`.
  */
 export function portlessUrl(): Plugin {
   return {

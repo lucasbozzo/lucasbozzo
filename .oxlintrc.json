@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
-  "jsPlugins": ["@shadcn/lint"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "jsdoc"],
+  "jsPlugins": ["@shadcn/lint", { "name": "jsdoc-js", "specifier": "eslint-plugin-jsdoc" }],
   "settings": {
     "jsx-a11y": {
       "components": {
@@ -19,6 +19,40 @@
     "correctness": "error"
   },
   "rules": {
+    "jsdoc-js/check-param-names": ["error", { "disableMissingParamChecks": true }],
+    "jsdoc-js/convert-to-jsdoc-comments": [
+      "error",
+      { "contexts": ["any"], "contextsBeforeAndAfter": ["any"], "enableFixer": false }
+    ],
+    "jsdoc-js/informative-docs": "error",
+    "jsdoc-js/no-restricted-syntax": [
+      "error",
+      {
+        "contexts": [
+          {
+            "context": "ExpressionStatement",
+            "comment": "JsdocBlock",
+            "message": "JSDoc documents a declaration, not a statement."
+          },
+          {
+            "context": "IfStatement",
+            "comment": "JsdocBlock",
+            "message": "JSDoc documents a declaration, not a statement."
+          },
+          {
+            "context": "ReturnStatement",
+            "comment": "JsdocBlock",
+            "message": "JSDoc documents a declaration, not a statement."
+          }
+        ]
+      }
+    ],
+    "jsdoc-js/no-types": "error",
+    "jsdoc/check-tag-names": ["error", { "typed": true }],
+    "jsdoc/empty-tags": "error",
+    "jsdoc/no-bad-blocks": "error",
+    "jsdoc/no-blank-blocks": "error",
+    "no-inline-comments": "error",
     "jsx-a11y/prefer-tag-over-role": "error",
     "react/rules-of-hooks": "error",
     "shadcn/no-arbitrary-values": ["error", { "allow": ["layout", "pt-[11dvh]"] }],

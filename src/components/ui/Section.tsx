@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 
-/** A titled part of a page. The title also names the region for screen readers. */
+/** Shows a titled part of a page. The title also names the region for screen readers. */
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   const titleId = useId()
 

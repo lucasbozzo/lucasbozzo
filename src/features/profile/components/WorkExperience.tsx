@@ -23,9 +23,8 @@ export function WorkExperience() {
 }
 
 /**
- * The years sit in a column of their own, or above the job when the screen is too narrow. On hover
- * the quiet details, when and where, come forward. The role and company already stand out, so they
- * keep their color.
+ * Shows a job with its years beside it, or above it when the screen is too narrow. On hover the
+ * quiet details, when and where, come forward to match the role and company.
  */
 function JobItem({ job }: { job: Job }) {
   const { company, companyUrl, place, start, end } = job

@@ -15,17 +15,20 @@ export type SelectOption<Value extends string> = {
   value: Value
   label: string
   icon?: LucideIcon
-  /** Set it when the label is in another language than the page, so screen readers pronounce it right. */
+  /** Language of the label when it differs from the page, so screen readers pronounce it right. */
   lang?: string
 }
 
 type SelectProps<Value extends string> = {
-  /** Names the control for screen readers. It is not shown. */
+  /** Name of the control for screen readers. It is not shown. */
   label: string
   options: readonly SelectOption<Value>[]
   value: Value
   onChange: (value: Value) => void
-  /** Edge of the button that the list lines up with. */
+  /**
+   * Edge of the button that the list lines up with.
+   * @default 'start'
+   */
   align?: 'start' | 'end'
   tooltip?: TooltipHint
 }

@@ -5,13 +5,14 @@ import { getCredentials } from './token.server'
 
 const FRESH_FOR = 30_000
 
+/** The last answer. It lives in the Worker's memory, so a new instance starts without it. */
 let cached: { listening: Listening | undefined; expiresAt: number } | undefined
 
 /**
- * Shares one answer from Spotify between all visitors for 30 seconds. It lives in the memory of the
- * Worker, which busy times reuse and quiet times do not need.
+ * Reads what Lucas is listening to. All visitors share one answer from Spotify for 30 seconds.
  *
- * Never throws. Nothing is returned while the secrets are not set.
+ * Never throws: when Spotify fails, it returns the last answer as no longer playing. Resolves to
+ * `undefined` while the secrets are not set.
  */
 export async function readListening() {
   const credentials = getCredentials()
@@ -34,7 +35,7 @@ function keep(listening: Listening | undefined, duration: number) {
   return listening
 }
 
-/** Visitors who arrive while Spotify is being asked get the previous answer instead of asking too. */
+/** Gives the previous answer to visitors who arrive while Spotify is being asked. */
 function keepForOthers(previous: Listening | undefined) {
   keep(previous, FRESH_FOR)
 }

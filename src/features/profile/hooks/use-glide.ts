@@ -3,11 +3,20 @@ import { useRef } from 'react'
 const GLIDE = { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
 
 /**
- * Slides an element to its new place instead of letting it jump. Call `glide` just before the
- * element moves; it does nothing while the element is not on the page.
+ * Slides an element from an earlier place to where it is now, measured at its bottom left corner.
+ * Leaves its position free for popups to update while the page scrolls.
+ */
+function slideFrom(start: DOMRect, element: HTMLElement) {
+  const end = element.getBoundingClientRect()
+  const offset = `${start.left - end.left}px ${start.bottom - end.bottom}px`
+  return element.animate({ translate: [offset, '0px 0px'] }, GLIDE)
+}
+
+/**
+ * Slides an element to its new place instead of letting it jump. Give it the `ref`, and call
+ * `glide` just before it moves. A glide in progress continues from where it is.
  *
- * It animates `translate` rather than the position itself, which popups also update while the page
- * scrolls: a transition there would make them lag behind.
+ * Does nothing while the element is not on the page, or when the visitor prefers reduced motion.
  */
 export function useGlide<T extends HTMLElement>() {
   const ref = useRef<T>(null)
@@ -17,14 +26,11 @@ export function useGlide<T extends HTMLElement>() {
     const element = ref.current
     if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    /** Includes a glide in progress, so the next one continues from what is on screen. */
-    const from = element.getBoundingClientRect()
+    const placeOnScreen = element.getBoundingClientRect()
 
     requestAnimationFrame(() => {
       animation.current?.cancel()
-      const to = element.getBoundingClientRect()
-      const offset = `${from.left - to.left}px ${from.bottom - to.bottom}px`
-      animation.current = element.animate({ translate: [offset, '0px 0px'] }, GLIDE)
+      animation.current = slideFrom(placeOnScreen, element)
     })
   }
 

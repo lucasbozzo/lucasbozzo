@@ -1,9 +1,9 @@
 const TIMEOUT = 2000
 
-/** Spotify answered, but not with what was asked for. */
+/** An unsuccessful answer from Spotify. */
 export class SpotifyError extends Error {
   readonly status: number
-  /** How long to leave Spotify alone, in milliseconds. */
+  /** Time to leave Spotify alone, in milliseconds. */
   readonly retryAfter: number
 
   constructor(message: string, { status, retryAfter }: { status: number; retryAfter: number }) {
@@ -14,7 +14,10 @@ export class SpotifyError extends Error {
   }
 }
 
-/** Sends a request that gives up quickly, and throws unless it succeeds. */
+/**
+ * Sends a request that gives up quickly.
+ * @throws A `SpotifyError` when the answer is unsuccessful.
+ */
 export async function requestSpotify(url: string, init: RequestInit) {
   const response = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT) })
   if (response.ok) return response

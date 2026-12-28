@@ -19,13 +19,14 @@ const themeIcons: Record<Theme, LucideIcon> = {
   dark: Moon,
 }
 
-/** T for "theme" and "tema". No option starts with it, so it never clashes with typing to pick one. */
+/**
+ * T for "theme" and "tema". No option starts with it, so it never clashes with typing to pick one.
+ */
 const TOGGLE_HOTKEY = 'T'
 
 /**
- * The library treats a focused select as a text field and ignores the key there by default. The
- * site has no text fields. With one, typing a T in it would change the theme, so revisit this then.
- * Holding the key down changes the theme once, not over and over.
+ * Settings that let the hotkey work while a select has focus, and fire once while it is held down.
+ * It would also fire while someone types in a text field, so revisit this if the site gets one.
  */
 const hotkeyOptions = { ignoreInputs: false, requireReset: true }
 

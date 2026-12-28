@@ -19,7 +19,10 @@ function toGoalItem({ name, detail }: Goal) {
   return `- **${name()}.** ${detail()}`
 }
 
-/** The home page as Markdown, in the current language. Like the page, it leaves out the CV details. */
+/**
+ * Writes the home page as Markdown, in the current language. Leaves out what is live, such as the
+ * clocks, and the details of each job.
+ */
 export function getHomeMarkdown() {
   return `# ${SITE_NAME}
 

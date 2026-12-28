@@ -7,13 +7,16 @@ export type Listening = {
   /** The artists of a song, or the name of a podcast. */
   by: string
   url: string
-  /** False for the last song played. */
+  /** Whether it is playing now. If not, it was played last. */
   isPlaying: boolean
 }
 
 const getListening = createServerFn({ method: 'GET' }).handler(() => readListening())
 
-/** What Lucas is listening to on Spotify. Nothing if that is unknown or the request fails. */
+/**
+ * Loads what Lucas is listening to on Spotify. Resolves to `undefined` when that is unknown or the
+ * request fails.
+ */
 export function loadListening() {
   return getListening().catch(() => undefined)
 }

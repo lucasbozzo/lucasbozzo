@@ -8,12 +8,12 @@ const socialImage = {
   height: '630',
 }
 
-/** Open Graph writes language tags with an underscore. */
+/** Writes a language tag as Open Graph does, with an underscore. */
 function toOpenGraphLocale(locale: Locale) {
   return locale.replace('-', '_')
 }
 
-/** The title and description, for search results and for previews of shared links. */
+/** Returns the title and description, for search results and for previews of shared links. */
 export function getHomeMeta() {
   const locale = getLocale()
   const role = currentJob.role()
@@ -40,7 +40,7 @@ export function getHomeMeta() {
   ]
 }
 
-/** The page's own URL, its other languages, and its versions for AI agents. */
+/** Returns the page's own URL, its other languages, and its versions for AI agents. */
 export function getHomeLinks() {
   const locale = getLocale()
 

@@ -6,8 +6,8 @@ import { Footer } from './Footer'
 import { useInitialFocus } from './use-initial-focus'
 
 /**
- * What every page has around its content: the scroll area, the halo, the column of text, the header
- * and the footer.
+ * Shows what every page has around its content: the scroll area, the halo, the column of text, the
+ * header and the footer.
  *
  * With a mouse, the page scrolls inside the scroll area. On touch screens and on paper the area has
  * no height of its own, so the window scrolls and phones can still fold their address bar away.

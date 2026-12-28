@@ -1,4 +1,4 @@
-/** Spotify's own icon. Its rules ask for one colour, no changes and at least 21px. */
+/** Shows Spotify's own icon. Its rules ask for one colour, no changes and at least 21px. */
 export function SpotifyIcon() {
   return (
     <svg

@@ -8,9 +8,7 @@ import { links } from '../data/links'
 
 /**
  * Links to Lucas's LinkedIn profile, and shows other ways to reach him on hover or keyboard focus.
- *
- * The card renders where it is used, which can be inside a paragraph, so it only holds elements
- * that HTML allows there.
+ * It can sit inside a paragraph, so its card only holds elements that HTML allows there.
  */
 export function ContactCard({ children }: { children: ReactNode }) {
   return (

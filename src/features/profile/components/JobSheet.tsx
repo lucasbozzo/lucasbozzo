@@ -13,8 +13,9 @@ import { jobSheet } from '../lib/job-popups'
 import { JobSummaryBody } from './JobSummaryBody'
 
 /**
- * The sheet that every `JobTitle` opens on touch screens. Render it once. A swipe down or a tap
- * outside closes it; the button is for screen readers, which can do neither easily.
+ * Shows the summary of the job whose `JobTitle` was tapped on a touch screen. Render it once for
+ * all titles. A swipe down or a tap outside closes it, and so does a button for screen readers,
+ * which can do neither easily.
  */
 export function JobSheet() {
   return (
