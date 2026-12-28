@@ -3,6 +3,14 @@
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "jsdoc"],
   "jsPlugins": ["@shadcn/lint", { "name": "jsdoc-js", "specifier": "eslint-plugin-jsdoc" }],
   "settings": {
+    "jsx-a11y": {
+      "components": {
+        "DrawerClose": "button",
+        "DrawerTrigger": "button",
+        "HoverCardTrigger": "span",
+        "SelectTrigger": "button"
+      }
+    },
     "shadcn": {
       "ui": "#/components/ui"
     }
@@ -45,6 +53,7 @@
     "jsdoc/no-bad-blocks": "error",
     "jsdoc/no-blank-blocks": "error",
     "no-inline-comments": "error",
+    "jsx-a11y/prefer-tag-over-role": "error",
     "react/rules-of-hooks": "error",
     "shadcn/no-arbitrary-values": ["error", { "allow": ["layout", "pt-[11dvh]"] }],
     "shadcn/no-inline-styles": "error",
