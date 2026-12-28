@@ -1,6 +1,15 @@
 import { m } from '#/paraglide/messages'
 import type { Month } from '#/utils/month'
 
+/** What a job's card says. */
+export type JobSummary = {
+  /** The job in one line. */
+  headline: () => string
+  points: (() => string)[]
+  /** Names that are the same in every language. */
+  tools: string[]
+}
+
 export type Job = {
   role: () => string
   company: string
@@ -10,6 +19,8 @@ export type Job = {
   start: Month
   /** The last month worked. Leave it out for a current job. */
   end?: Month
+  /** Shown in a card on the page. Leave it out and the title opens no card. */
+  summary?: JobSummary
   /** Achievements for the CV. */
   highlights: (() => string)[]
 }
@@ -39,6 +50,15 @@ export const jobs: Job[] = [
     place: m.city_london,
     start: '2021-07',
     end: '2023-08',
+    summary: {
+      headline: m.job_landytech_frontend_card_summary,
+      points: [
+        m.job_landytech_frontend_card_patterns,
+        m.job_landytech_frontend_card_tests,
+        m.job_landytech_frontend_card_shared,
+      ],
+      tools: ['Nx', 'CI/CD', 'ISO 27001'],
+    },
     highlights: [
       m.job_landytech_frontend_architecture,
       m.job_landytech_frontend_coverage,
@@ -53,6 +73,15 @@ export const jobs: Job[] = [
     place: m.place_remote,
     start: '2018-01',
     end: '2019-12',
+    summary: {
+      headline: m.job_clariti_card_summary,
+      points: [
+        m.job_clariti_card_offline,
+        m.job_clariti_card_requests,
+        m.job_clariti_card_buildings,
+      ],
+      tools: ['React', 'React Native', 'Lumen', 'MySQL', 'AWS'],
+    },
     highlights: [
       m.job_clariti_api,
       m.job_clariti_integrations,
@@ -68,6 +97,11 @@ export const jobs: Job[] = [
     place: m.city_panama,
     start: '2017-04',
     end: '2019-08',
+    summary: {
+      headline: m.job_copa_card_summary,
+      points: [m.job_copa_card_template, m.job_copa_card_processes, m.job_copa_card_guides],
+      tools: ['SQL Server', 'SSIS', 'Oracle HCM Cloud'],
+    },
     highlights: [m.job_copa_documents, m.job_copa_etl, m.job_copa_payroll, m.job_copa_hcm],
   },
   {
@@ -76,6 +110,11 @@ export const jobs: Job[] = [
     place: m.city_panama,
     start: '2014-08',
     end: '2016-08',
+    summary: {
+      headline: m.job_atesis_card_summary,
+      points: [m.job_atesis_card_cards, m.job_atesis_card_design, m.job_atesis_card_advice],
+      tools: ['ASP.NET', 'SQL Server'],
+    },
     highlights: [
       m.job_atesis_deployment,
       m.job_atesis_screens,

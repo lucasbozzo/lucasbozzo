@@ -64,7 +64,7 @@ export function Select<Value extends string>({
       <SelectContent
         align={align}
         sideOffset={4}
-        className="min-w-(--anchor-width) origin-(--transform-origin) rounded-lg border border-line-strong bg-surface p-1 text-xs text-ink-muted shadow-lg transition-popup duration-150 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100"
+        className="min-w-(--anchor-width) popup-motion rounded-lg border border-line-strong bg-surface p-1 text-xs text-ink-muted shadow-lg outline-none"
       >
         {options.map(({ icon: Icon, ...option }) => (
           <SelectItem
