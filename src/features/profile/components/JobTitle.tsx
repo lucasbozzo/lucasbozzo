@@ -2,8 +2,9 @@ import { DrawerTrigger } from '@ui-sdk/react/drawer'
 import { HoverCardTrigger } from '@ui-sdk/react/hover-card'
 import type { ReactNode } from 'react'
 
+import { useHasHover } from '#/hooks/use-has-hover'
+
 import type { Job } from '../data/jobs'
-import { useHasHover } from '../hooks/use-has-hover'
 import { jobCard, jobSheet } from '../lib/job-popups'
 
 /**
