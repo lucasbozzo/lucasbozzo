@@ -39,9 +39,24 @@ function Home() {
       <Bio />
       <WorldClock
         places={[
-          { city: m.city_panama(), countryCode: 'PA', timeZone: 'America/Panama' },
-          { city: m.city_london(), countryCode: 'GB', timeZone: 'Europe/London' },
-          { city: m.city_valencia(), countryCode: 'ES', timeZone: 'Europe/Madrid' },
+          {
+            city: m.city_panama(),
+            countryCode: 'PA',
+            timeZone: 'America/Panama',
+            coordinates: [8.98, -79.52],
+          },
+          {
+            city: m.city_london(),
+            countryCode: 'GB',
+            timeZone: 'Europe/London',
+            coordinates: [51.51, -0.13],
+          },
+          {
+            city: m.city_valencia(),
+            countryCode: 'ES',
+            timeZone: 'Europe/Madrid',
+            coordinates: [39.47, -0.38],
+          },
         ]}
       />
       <NowListening listening={Route.useLoaderData().listening} />
