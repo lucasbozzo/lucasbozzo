@@ -28,7 +28,7 @@ Before editing files for a substantial task:
 
 Oxlint checks classes with `@shadcn/lint`. This site does not use shadcn/ui; the rules apply to its own theme and components.
 
-- Use the theme in `src/styles.css`. When a value outside it repeats, name it there; when the design needs it only once, allow that exact class in `.oxlintrc.json`. Bracket values are fine for layout, such as widths and margins.
+- Use the theme in `src/styles.css`. When a value outside it repeats, name it there; when the design needs it only once, allow that exact class in `oxlint.config.ts`. Bracket values are fine for layout, such as widths and margins.
 - From outside, pass a component in `src/components/ui` only layout classes. If its look must differ, give it a prop.
 - Write classes as complete strings, so Tailwind and the linter can read them.
 

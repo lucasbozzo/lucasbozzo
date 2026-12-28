@@ -2,3 +2,5 @@ allowBuilds:
   lefthook: true
   workerd: true
   '@lucasbozzo/vite-plugin-portless@git+https://github.com/lucasbozzo/toolkit.git': true
+  '@lucasbozzo/oxlint-config@git+https://github.com/lucasbozzo/toolkit.git': true
+  '@lucasbozzo/oxfmt-config@git+https://github.com/lucasbozzo/toolkit.git': true
