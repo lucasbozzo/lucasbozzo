@@ -171,8 +171,8 @@
 }
 
 /* The same line, dotted, for text that opens a card instead of a page. It stays drawn for as long as
-   the card is open. The dots are gaps in the page's color on top of the line, so they stand still
-   while it moves. */
+   the card is open, so it goes on an element inside the trigger. The dots are gaps in the page's
+   color on top of the line, so they stand still while it moves. */
 @utility card-underline {
   --underline-rest: var(--color-ink-faint);
   --underline-gaps: repeating-linear-gradient(
@@ -183,7 +183,7 @@
 
   @apply link-underline;
 
-  &[data-open] {
+  [data-open] > & {
     background-position: 0 100%;
     background-size: 100% 1px;
   }
