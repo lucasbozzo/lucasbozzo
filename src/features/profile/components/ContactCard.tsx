@@ -23,7 +23,7 @@ export function ContactCard({ children }: { children: ReactNode }) {
         render={<span />}
         align="start"
         sideOffset={8}
-        className="w-max max-w-60 origin-(--transform-origin) rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink-muted shadow-lg transition-popup duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100"
+        className="w-max max-w-60 popup-motion rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink-muted shadow-lg"
       >
         <a href={links.email} className="link-underline">
           {m.contact_email()}

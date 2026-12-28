@@ -127,13 +127,19 @@
    through the right. Backgrounds follow text across lines, which a pseudo-element cannot. */
 @utility link-underline {
   background-image:
+    var(--underline-gaps, linear-gradient(transparent, transparent)),
     linear-gradient(var(--color-ink), var(--color-ink)),
-    linear-gradient(var(--color-line-strong), var(--color-line-strong));
+    linear-gradient(
+      var(--underline-rest, var(--color-line-strong)),
+      var(--underline-rest, var(--color-line-strong))
+    );
   background-position:
+    0 100%,
     100% 100%,
     0 100%;
   background-repeat: no-repeat;
   background-size:
+    100% 1px,
     0 1px,
     100% 1px;
   box-decoration-break: clone;
@@ -155,6 +161,47 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+/* The same line, dotted, for text that opens a card instead of a page. It stays drawn for as long as
+   the card is open. The dots are gaps in the page's color on top of the line, so they stand still
+   while it moves. */
+@utility card-underline {
+  --underline-rest: var(--color-ink-faint);
+  --underline-gaps: repeating-linear-gradient(
+    to right,
+    transparent 0 1px,
+    var(--color-canvas) 1px 3px
+  );
+
+  @apply link-underline;
+
+  &[data-open] {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Opens and closes a popup from its trigger, like the dropdown menu of Cloudflare's Kumo UI. */
+@utility popup-motion {
+  transform-origin: var(--transform-origin);
+  transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: opacity, scale;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.95;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: opacity;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: none;
+    }
   }
 }
 
