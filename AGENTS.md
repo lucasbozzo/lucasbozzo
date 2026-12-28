@@ -21,6 +21,7 @@ Before editing files for a substantial task:
 
 - After making code changes, run `pnpm exec oxlint --fix`, then run `pnpm exec oxfmt`.
 - Before finishing, run `pnpm exec oxlint --deny-warnings --format=agent` and `pnpm typecheck`.
+- Also run `pnpm knip`, after `pnpm build`, which generates `src/paraglide`. It fails on unused files, exports and dependencies: remove them, or declare a real entry point in `knip.jsonc`. Components in `src/components/ui` may stay unused.
 - Oxfmt owns formatting, including import and Tailwind class order. Do not hand-format or run Prettier.
 
 ## Tailwind classes

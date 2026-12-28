@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Plugins and package.json scripts provide every other entry point.
+  "entry": [
+    // Tools run by hand.
+    "scripts/*.ts",
+    // A component library: its components may exist before anything uses them.
+    "src/components/ui/**/*.{ts,tsx}",
+  ],
+  // AGENTS.md tells agents to run `pnpm exec intent`; no script or import mentions it.
+  "ignoreDependencies": ["@tanstack/intent"],
+  // Fail when a line above is no longer needed.
+  "treatConfigHintsAsErrors": true,
+}

@@ -31,9 +31,10 @@ jobs:
           cache: true
       - run: pnpm lint
       - run: pnpm format:check
-      # The build generates src/paraglide, which typecheck needs.
+      # The build generates src/paraglide, which typecheck and knip need.
       - run: pnpm build
       - run: pnpm typecheck
+      - run: pnpm knip
       # Both test the build from the step above. Lighthouse uses the Chrome that GitHub installs.
       - run: pnpm test
       - run: pnpm test:lighthouse
